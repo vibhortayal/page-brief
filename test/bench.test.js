@@ -107,3 +107,26 @@ test('the report: medians, rates, and "n/a" for a model with no price', () => {
 test('the schema the benchmark sends is the extension\'s schema', () => {
   assert.equal(S.toGeminiSchema(S.BRIEF_SCHEMA).type, 'OBJECT');
 });
+
+test('the key is found in the environment, in a .env file, in a .env folder, or in the config file, and a missing one is empty', () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const { readKey, fromEnvFile } = require('../bench/key.js');
+  const saved = process.env.GEMINI_API_KEY; delete process.env.GEMINI_API_KEY;
+  try {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pb-key-'));
+    const root = path.join(tmp, 'proj'), home = path.join(tmp, 'home'); fs.mkdirSync(root); fs.mkdirSync(home);
+    assert.equal(readKey(root, home), '');
+    fs.mkdirSync(path.join(home, '.config', 'page-brief'), { recursive: true });
+    fs.writeFileSync(path.join(home, '.config', 'page-brief', 'key'), ' cfg-key \n');
+    assert.equal(readKey(root, home), 'cfg-key');
+    fs.writeFileSync(path.join(root, '.env'), '# comment\nOTHER=1\nexport GEMINI_API_KEY="file-key"\n');
+    assert.equal(readKey(root, home), 'file-key');
+    fs.rmSync(path.join(root, '.env')); fs.mkdirSync(path.join(root, '.env')); fs.writeFileSync(path.join(root, '.env', 'key'), 'GEMINI_API_KEY=dir-key\n');
+    assert.equal(readKey(root, home), 'dir-key');
+    process.env.GEMINI_API_KEY = ' env-key ';
+    assert.equal(readKey(root, home), 'env-key');
+    assert.equal(fromEnvFile("GEMINI_API_KEY='abc'"), 'abc');
+    assert.equal(fromEnvFile('NOPE=1'), '');
+    fs.rmSync(tmp, { recursive: true, force: true });
+  } finally { if (saved === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = saved; }
+});

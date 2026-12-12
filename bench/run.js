@@ -1,9 +1,8 @@
 /* Run the baseline task set on two Gemini models and write the results table.
-   Usage:  GEMINI_API_KEY=... node bench/run.js [--models a,b] [--limit N] [--pace ms]
-   The key can also be in ~/.config/page-brief/key (one line). Nothing is sent but the task texts in bench/tasks.js. */
+   Usage:  node bench/run.js [--models a,b] [--limit N] [--pace ms]
+   The key is read from GEMINI_API_KEY in the environment or in the .env file (see bench/key.js). Nothing is sent but the task texts in bench/tasks.js. */
 'use strict';
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 const G = require('../lib/gemini.js');
 const B = require('../lib/brief.js');
@@ -81,12 +80,7 @@ async function runAll({ tasks, models, apiKey, fetchFn, paceMs = 4500, sleep = r
   return results;
 }
 
-function readKey() {
-  if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY.trim();
-  const f = path.join(os.homedir(), '.config', 'page-brief', 'key');
-  if (fs.existsSync(f)) return fs.readFileSync(f, 'utf8').trim();
-  return '';
-}
+const readKey = () => require('./key.js').readKey(path.join(__dirname, '..'));
 
 function arg(name, fallback) {
   const i = process.argv.indexOf('--' + name);
@@ -116,7 +110,7 @@ function markdown({ results, prices, models, when, paceMs }) {
 
 async function main() {
   const apiKey = readKey();
-  if (!apiKey) { console.error('No key. Put it in the GEMINI_API_KEY environment variable, or in ~/.config/page-brief/key'); process.exit(2); }
+  if (!apiKey) { console.error('No key. Put GEMINI_API_KEY=... in the .env file in the project folder (or in the environment, or in ~/.config/page-brief/key)'); process.exit(2); }
   const models = arg('models', '') ? arg('models', '').split(',') : JSON.parse(fs.readFileSync(path.join(__dirname, 'models.json'), 'utf8')).models;
   const prices = JSON.parse(fs.readFileSync(path.join(__dirname, 'prices.json'), 'utf8'));
   const limit = Number(arg('limit', TASKS.length));

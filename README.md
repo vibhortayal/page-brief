@@ -39,10 +39,10 @@ See [`bench/results/RESULTS.md`](bench/results/RESULTS.md) (written by the bench
 ```
 npm install
 npm run models                      # the models your key can call
-GEMINI_API_KEY=... npm run bench    # 16 tasks x 2 models, paced under the free-tier limit
+npm run bench                       # 16 tasks x 2 models, paced under the free-tier limit
 ```
 
-The key can also live in `~/.config/page-brief/key`. Pick the two models in `bench/models.json` (or `--models a,b`). The task set is `bench/tasks.js`: 16 short texts written for this, each with an automatic check (`bench/score.js`) on top of the schema check, including a non-English text, a one-sentence text, a long text and a prompt-injection attempt.
+Put `GEMINI_API_KEY=your-key` in a file named `.env` in this folder (it is in `.gitignore`), or export it in your shell, or save it in `~/.config/page-brief/key`. Pick the two models in `bench/models.json` (or `--models a,b`). The task set is `bench/tasks.js`: 16 short texts written for this, each with an automatic check (`bench/score.js`) on top of the schema check, including a non-English text, a one-sentence text, a long text and a prompt-injection attempt.
 
 What the columns mean: **Success**: valid reply that also passes the content check. **Valid JSON**: the schema check alone, before and after the one retry. **Latency**: median time to the first streamed token and to the end. **Cost**: tokens times paid-tier list prices (`bench/prices.json`); the free tier itself costs $0.
 
