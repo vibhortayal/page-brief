@@ -1,0 +1,21 @@
+{
+  "name": "page-brief",
+  "version": "0.1.0",
+  "description": "Chrome extension: a streamed, schema-checked brief of any page, from Gemini (free tier).",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test test/schema.test.js test/gemini.test.js test/brief.test.js test/bench.test.js",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm test && npm run test:e2e",
+    "models": "node bench/list-models.js",
+    "bench": "node bench/run.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.65.2",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  }
+}

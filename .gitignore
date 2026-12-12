@@ -1,0 +1,7 @@
+node_modules/
+.e2e-build/
+test-results/
+playwright-report/
+.DS_Store
+*.key
+.env

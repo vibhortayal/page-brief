@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Page Brief",
+  "version": "0.1.0",
+  "description": "A short, structured brief of the page you are reading. Streams from Gemini (your own free key) and checks every reply against a schema.",
+  "minimum_chrome_version": "114",
+  "action": { "default_title": "Page Brief" },
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "permissions": ["storage", "activeTab", "scripting", "sidePanel"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"]
+}

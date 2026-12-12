@@ -1,0 +1,4 @@
+{
+  "_note": "The two models the benchmark runs. Ids must appear in `npm run models` (the list your key can call). Edit this file or pass --models a,b.",
+  "models": ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]
+}
