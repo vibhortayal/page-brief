@@ -49,7 +49,7 @@ What the numbers say:
 - **Both models did every task** (100% success), so with 16 tasks this baseline does not separate them on quality.
 - **The API-side schema works, but validation still earns its place.** With the schema enforced, neither model ever broke it. Without it, Gemini broke the schema once in 16 tasks (93.8% valid on the first try), and the single retry with the error message fixed it (100% after the retry).
 - **Gemini 3.1 Flash-Lite is faster**: about 0.6 s to the first token against 1.2 to 1.7 s for Muse Ember.
-- **Muse Ember is chattier**: about 1,000 output tokens per task for a reply of roughly 140 tokens (the rest is thinking), which is why it costs about twice as much per 100 tasks at list prices even though its per-token price is lower. The whole Muse run cost under a cent.
+- **Muse Ember thinks a lot**: about 1,000 output tokens per task, of which roughly 860 are thinking tokens and only about 150 are the reply (Gemini 3.1 Flash-Lite sends no thinking tokens here). That is why Muse costs about twice as much per 100 tasks at list prices even though its per-token price is lower. The whole Muse benchmark (32 task runs) cost about 1.7 cents.
 - Caveats: one run, 16 short texts, temperature 0.2. Rankings could change on longer or messier pages, and models change over time.
 
 ### Run the benchmark yourself
