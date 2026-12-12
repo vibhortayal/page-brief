@@ -1,5 +1,7 @@
 # Page Brief
 
+Built for Assignment 2: LLM calls from a Chrome extension with streaming, structured output, validation and retry, and a baseline comparison of two models. The extension itself uses only the Gemini **free tier**; the benchmark compares one Gemini model with one Muse model.
+
 A Chrome extension that gives you a short, structured brief of the page you are reading. The reply **streams in** as Gemini writes it, must **match a JSON schema**, and is **checked every time**: if it does not match, the extension asks once more, showing the model its own validation errors.
 
 ```json
@@ -30,15 +32,13 @@ The side panel shows each step as it happens, with the real data:
 4. **If it fails, send the error message back and ask again.** One retry, so two attempts in all.
 5. **If it still fails, hand the case to a person.**
 
-Built for Assignment 2 (LLM calls from a Chrome extension: streaming, structured output, validation and retry, and a baseline comparison of two models). The extension itself uses only the Gemini **free tier**; the benchmark compares one Gemini model with one Muse model.
-
 ## Use it
 
 1. Get a free key at [Google AI Studio](https://aistudio.google.com/apikey).
 2. `chrome://extensions` → **Developer mode** → **Load unpacked** → pick this folder.
 3. Click the Page Brief button. Paste the key in the side panel, press **Refresh** to load the models your key can call, pick one, and press **Brief this page**. Select some text first to brief only that.
 
-Two **Demo** tick boxes break replies on purpose: the first makes only the first reply invalid (watch the retry fix it), the second makes every reply invalid (watch the hand-off to a person). A third one, **step through**, makes the run wait for a **Next** button at each step, so you can read the trace as it builds.
+Two **Demo** tick boxes break replies on purpose: the first makes only the first reply invalid (watch the retry fix it), the second makes every reply invalid (watch the hand-off to a person). A third one, **step through**, makes the run wait for a **Next** button at each step, so you can read the trace as it builds. A fourth, **Prompt only**, stops the schema being sent to the API, so real failures happen more often.
 
 ## How it works
 
@@ -107,7 +107,7 @@ What the columns mean: **Success**: valid reply that also passes the content che
 
 - The API key stays in `chrome.storage.local` on your computer and goes only in the `x-goog-api-key` header to `generativelanguage.googleapis.com`.
 - When you press **Brief**, the page text (or your selection, cut to 12,000 characters) and the page address **without** its query and hash are sent to Google. On the free tier, Google may use what you send to improve its products. Do not brief pages with private content.
-- Nothing is stored except the key, the model name and the demo switch.
+- Nothing is stored except the key, the model name and the four tick-box settings.
 - The benchmark sends only the 16 sample texts in `bench/tasks.js` (written for this project, no personal data) to Google and to Meta.
 
 ## Develop
