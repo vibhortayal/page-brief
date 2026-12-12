@@ -4,7 +4,7 @@ const B = require('../lib/brief.js');
 
 const good = { summary: 'A short and clear summary of the page.', key_points: ['First point here.', 'Second point here.', 'Third point here.'], tags: ['maps'], tone: 'neutral', reading_minutes: 3 };
 const doc = { title: 'T', url: 'https://example.test/a', text: 'Some text to summarize.' };
-const reply = (text) => ({ text, usage: { input: 10, output: 5, thoughts: 0 }, ttftMs: 100, totalMs: 300 });
+const reply = (text) => ({ text, chunks: 3, usage: { input: 10, output: 5, thoughts: 0 }, ttftMs: 100, totalMs: 300 });
 const scripted = (...texts) => { const calls = []; return { calls, generate: async (messages, info) => { calls.push({ messages: JSON.parse(JSON.stringify(messages)), info }); return reply(texts[calls.length - 1]); } }; };
 
 test('a valid first reply is accepted with no retry', async () => {
@@ -31,6 +31,7 @@ test('an invalid reply is retried once with the error message, and a fixed reply
   assert.match(second[2].text, /\$\.key_points needs at least 3 items but has 1/);
   assert.deepEqual(seen, [[1, 0], [2, 2]]);
   assert.equal(r.attempts.length, 2);
+  assert.deepEqual(r.attempts.map((a) => a.chunks), [3, 3]);
 });
 
 test('text that is not JSON is retried and the parse error is passed on', async () => {

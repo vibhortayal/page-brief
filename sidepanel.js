@@ -9,8 +9,8 @@ let busy = false;
 function setStatus(text, isError) { $('status').textContent = text; $('status').className = isError ? 'err' : 'muted'; }
 
 async function settings() {
-  const got = await chrome.storage.local.get(['apiKey', 'model', 'demoBreak']);
-  return { apiKey: got.apiKey || '', model: got.model || '', demoBreak: !!got.demoBreak };
+  const got = await chrome.storage.local.get(['apiKey', 'model', 'demoBreak', 'promptOnly']);
+  return { apiKey: got.apiKey || '', model: got.model || '', demoBreak: !!got.demoBreak, promptOnly: !!got.promptOnly };
 }
 
 function fillModels(models, chosen) {
@@ -99,7 +99,7 @@ function showResult(run, model) {
   }
   const t = run.attempts.reduce((a, x) => ({ ms: a.ms + x.totalMs, i: a.i + x.usage.input, o: a.o + x.usage.output + x.usage.thoughts }), { ms: 0, i: 0, o: 0 });
   const first = run.attempts[0];
-  $('stats').textContent = model + ' · first token ' + Math.round(first.ttftMs) + ' ms · total ' + Math.round(t.ms) + ' ms · ' + t.i + ' tokens in, ' + t.o + ' out · ' + run.attempts.length + ' call' + (run.attempts.length > 1 ? 's' : '');
+  $('stats').textContent = model + ' · first token ' + Math.round(first.ttftMs) + ' ms · total ' + Math.round(t.ms) + ' ms · ' + t.i + ' tokens in, ' + t.o + ' out · ' + run.attempts.map((a) => a.chunks).join('+') + ' chunks · ' + run.attempts.length + ' call' + (run.attempts.length > 1 ? 's' : '');
 }
 
 async function brief() {
@@ -109,6 +109,7 @@ async function brief() {
   const model = $('model').value || s.model;
   if (!model) { setStatus('Pick a model (press Refresh).', true); return; }
   busy = true; $('brief').disabled = true; reset();
+  let chunks = 0;
   try {
     setStatus('Reading the page…');
     const doc = await readPage();
@@ -118,6 +119,7 @@ async function brief() {
     const run = await B.runBrief({
       doc,
       onAttempt: (n, info) => {
+        chunks = 0;
         $('raw').textContent = '';
         if (n === 2) {
           $('liveTitle').textContent = 'Retrying with the error message';
@@ -129,8 +131,8 @@ async function brief() {
         const breakIt = s.demoBreak && info.attempt === 1;
         return G.streamGenerate({
           model, apiKey: s.apiKey, messages, system: breakIt ? info.system + BREAK_NOTE : info.system,
-          schema: breakIt ? null : GEMINI_SCHEMA,
-          onText: (_piece, all) => { $('raw').textContent = all; $('raw').scrollTop = $('raw').scrollHeight; setStatus('Streaming…'); }
+          schema: breakIt || s.promptOnly ? null : GEMINI_SCHEMA,
+          onText: (_piece, all) => { chunks++; $('raw').textContent = all; $('raw').scrollTop = $('raw').scrollHeight; setStatus('Streaming… ' + chunks + ' chunk' + (chunks > 1 ? 's' : '') + ' so far'); }
         });
       }
     });
@@ -152,11 +154,13 @@ $('saveKey').addEventListener('click', async () => {
 $('reload').addEventListener('click', refreshModels);
 $('model').addEventListener('change', () => chrome.storage.local.set({ model: $('model').value }));
 $('demoBreak').addEventListener('change', () => chrome.storage.local.set({ demoBreak: $('demoBreak').checked }));
+$('promptOnly').addEventListener('change', () => chrome.storage.local.set({ promptOnly: $('promptOnly').checked }));
 $('brief').addEventListener('click', brief);
 
 (async () => {
   const s = await settings();
   $('demoBreak').checked = s.demoBreak;
+  $('promptOnly').checked = s.promptOnly;
   if (s.apiKey) $('key').placeholder = 'Saved. Paste a new one to replace it.';
   fillModels([], s.model);
   if (s.apiKey) refreshModels();

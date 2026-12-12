@@ -84,7 +84,7 @@ test('a valid first reply: streamed text, a brief, "Valid on the first try", one
   await expect(panel.locator('#meta')).toContainText('positive');
   await expect(panel.locator('#raw')).toContainText('"summary"');
   await expect(panel.locator('#stats')).toContainText('gemini-test-flash-lite');
-  await expect(panel.locator('#stats')).toContainText('120 tokens in, 60 out · 1 call');
+  await expect(panel.locator('#stats')).toContainText('120 tokens in, 60 out · 1 chunks · 1 call');
   await expect(panel.locator('#problems')).toBeHidden();
   expect(api.calls.length).toBe(1);
   const c = api.calls[0];
@@ -159,4 +159,17 @@ test('the page text is never put in the panel as HTML', async ({ panel, api }) =
   await expect(panel.locator('#summary')).toContainText('<img src=x');
   expect(await panel.evaluate(() => window.__pwned)).toBeUndefined();
   expect(await panel.locator('#summary img').count()).toBe(0);
+});
+
+test('prompt-only mode sends no response schema, so the model can really break it, and the check and retry still work', async ({ panel, api }) => {
+  api.replies = [{ ...GOOD, key_points: ['only two points here', 'and the second point'] }, GOOD];
+  await withKey(panel);
+  await panel.locator('#promptOnly').check();
+  await panel.locator('#brief').click();
+  await expect(panel.locator('#badge')).toHaveText('Fixed on the retry');
+  await expect(panel.locator('#errors')).toContainText('$.key_points needs at least 3 items but has 2');
+  expect(api.calls[0].body.generationConfig.responseSchema).toBeUndefined();
+  expect(api.calls[0].body.systemInstruction.parts[0].text).not.toContain('7 key_points');
+  expect(api.calls[1].body.generationConfig.responseSchema).toBeUndefined();
+  expect((await panel.sw.evaluate(() => chrome.storage.local.get('promptOnly'))).promptOnly).toBe(true);
 });

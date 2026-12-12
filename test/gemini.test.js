@@ -58,6 +58,7 @@ test('streamGenerate calls onText as text arrives and reports first-token time, 
   assert.deepEqual(seen, [['{"a"', '{"a"'], [':1}', '{"a":1}']]);
   assert.ok(r.ttftMs > 0 && r.totalMs >= r.ttftMs);
   assert.deepEqual(r.usage, { input: 50, output: 7, thoughts: 3 });
+  assert.equal(r.chunks, 2);
 });
 
 test('thought parts are not shown as the reply', async () => {
