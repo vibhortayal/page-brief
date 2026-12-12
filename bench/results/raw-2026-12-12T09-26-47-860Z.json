@@ -1,0 +1,88 @@
+{
+ "when": "2026-12-12T09:26:47.861Z",
+ "models": [
+  "gemini-3.5-flash-lite"
+ ],
+ "paceMs": 4500,
+ "results": [
+  {
+   "task": "lens",
+   "kind": "article",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "validFirst": false,
+   "validFinal": true,
+   "retried": true,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 1364,
+   "totalMs": 7396,
+   "usage": {
+    "input": 798,
+    "output": 285,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 2,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"A Fresnel lens uses concentric rings of small prisms to focus light efficiently while remaining lightweight and compact. Invented for lighthouses in the 1820s, it allowed beams to reach sailors from much greater distances.\", \"key_points\": [\"Built from concentric rings instead of a thick glass block.\", \"Bends light from a lamp into a narrow horizontal beam.\", \"Weighs much less and can be made larger than ordinary lenses.\", \"Lighthouses adopted the design in the 1820s to aid sailors.\"], \"tags\": [\"lens\", \" optics\", \" invention\", \" lighthouse\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [
+      "$.tags[1] does not match ^[a-z0-9-]{2,24}$ (got \" optics\")",
+      "$.tags[2] does not match ^[a-z0-9-]{2,24}$ (got \" invention\")",
+      "$.tags[3] does not match ^[a-z0-9-]{2,24}$ (got \" lighthouse\")"
+     ],
+     "usage": {
+      "input": 273,
+      "output": 142,
+      "thoughts": 0
+     },
+     "ttftMs": 1364,
+     "totalMs": 1817
+    },
+    {
+     "text": "{\"summary\": \"A Fresnel lens uses concentric rings of small prisms to focus light efficiently while remaining lightweight and compact. Invented for lighthouses in the 1820s, it allowed beams to reach sailors from much greater distances.\", \"key_points\": [\"Built from concentric rings instead of a thick glass block.\", \"Bends light from a lamp into a narrow horizontal beam.\", \"Weighs much less and can be made larger than ordinary lenses.\", \"Lighthouses adopted the design in the 1820s to aid sailors.\"], \"tags\": [\"lens\", \"optics\", \"invention\", \"lighthouse\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 525,
+      "output": 143,
+      "thoughts": 0
+     },
+     "ttftMs": 4406,
+     "totalMs": 5579
+    }
+   ]
+  },
+  {
+   "task": "review-positive",
+   "kind": "review",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 725,
+   "totalMs": 876,
+   "usage": {
+    "input": 252,
+    "output": 101,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"The Aria 2 headphones offer excellent sound quality, effective noise cancellation, and long battery life at an affordable price.\", \"key_points\": [\"Delivers warm and clear sound with deep bass.\", \"Effective noise cancellation for daily commutes.\", \"Provides forty hours of battery life on a single charge.\", \"Lightweight design with comfortable ear cushions.\"], \"tags\": [\"headphones\", \"audio\", \"review\", \"tech\"], \"tone\": \"positive\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 252,
+      "output": 101,
+      "thoughts": 0
+     },
+     "ttftMs": 725,
+     "totalMs": 876
+    }
+   ]
+  }
+ ]
+}

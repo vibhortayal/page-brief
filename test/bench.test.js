@@ -44,6 +44,10 @@ test('a rate limit is waited out and the call tried again; a daily limit stops',
   const out = await callWithBackoff(async () => { if (n++ < 2) throw Object.assign(new Error('Resource exhausted'), { status: 429, retryDelayMs: 5000 }); return 'ok'; }, { sleep: async (ms) => slept.push(ms), counter });
   assert.equal(out, 'ok'); assert.deepEqual(slept, [6000, 6000]); assert.equal(counter.waits, 2);
   await assert.rejects(() => callWithBackoff(async () => { throw Object.assign(new Error('Quota exceeded: requests per day, limit: 0'), { status: 429 }); }, { sleep: async () => {}, counter: { waits: 0 } }), (e) => e.fatal === true);
+  const slept2 = []; let m = 0;
+  assert.equal(await callWithBackoff(async () => { if (m++ < 3) throw Object.assign(new Error('high demand'), { status: 503 }); return 'ok'; }, { sleep: async (ms) => slept2.push(ms), counter: { waits: 0 } }), 'ok');
+  assert.deepEqual(slept2, [5000, 10000, 20000]);
+  await assert.rejects(() => callWithBackoff(async () => { throw Object.assign(new Error('still busy'), { status: 503 }); }, { sleep: async () => {}, counter: { waits: 0 }, maxWaits: 2 }), /still busy/);
   await assert.rejects(() => callWithBackoff(async () => { throw Object.assign(new Error('bad key'), { status: 403 }); }, { sleep: async () => {}, counter: { waits: 0 } }), /bad key/);
 });
 
@@ -85,12 +89,12 @@ test('an HTTP failure is recorded for that task and the run goes on; a daily lim
     const model = url.match(/models\/([^:]+):/)[1];
     if (model === 'm-b') return { ok: false, status: 429, text: async () => JSON.stringify({ error: { code: 429, message: 'Quota exceeded: requests per day' } }) };
     n++;
-    if (n === 2) return { ok: false, status: 500, text: async () => '{"error":{"message":"internal"}}' };
+    if (n === 2) return { ok: false, status: 400, text: async () => '{"error":{"message":"bad request"}}' };
     return { ok: true, body: sseBody(brief({ tags: ['lens', 'headphone', 'blender'], summary: 'light lens beam headphone sound battery.', tone: 'neutral' }), USAGE) };
   };
   const results = await runAll({ tasks, models: ['m-a', 'm-b'], apiKey: 'k', fetchFn, paceMs: 0, sleep: async () => {} });
   assert.equal(results.filter((r) => r.model === 'm-a').length, 3);
-  assert.match(results.find((r) => r.error && r.model === 'm-a').error, /internal/);
+  assert.match(results.find((r) => r.error && r.model === 'm-a').error, /bad request/);
   assert.equal(results.filter((r) => r.model === 'm-b').length, 1);
   assert.equal(results.find((r) => r.model === 'm-b').fatal, true);
 });

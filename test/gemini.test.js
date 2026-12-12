@@ -79,8 +79,8 @@ test('an error event inside the stream is thrown', async () => {
 
 test('listModels keeps text models that can stream and follows pages', async () => {
   const pages = [
-    { models: [{ name: 'models/gemini-a-flash-lite', displayName: 'A', supportedGenerationMethods: ['generateContent', 'streamGenerateContent'] }, { name: 'models/gemini-a-embedding', supportedGenerationMethods: ['embedContent'] }, { name: 'models/gemini-a-flash-image', supportedGenerationMethods: ['generateContent', 'streamGenerateContent'] }, { name: 'models/gemma-3', supportedGenerationMethods: ['streamGenerateContent'] }], nextPageToken: 'p2' },
-    { models: [{ name: 'models/gemini-b-flash', displayName: 'B', supportedGenerationMethods: ['streamGenerateContent'] }] }
+    { models: [{ name: 'models/gemini-a-flash-lite', displayName: 'A', supportedGenerationMethods: ['generateContent', 'countTokens'] }, { name: 'models/gemini-a-embedding', supportedGenerationMethods: ['embedContent'] }, { name: 'models/gemini-a-flash-image', supportedGenerationMethods: ['generateContent'] }, { name: 'models/gemma-3', supportedGenerationMethods: ['generateContent'] }, { name: 'models/gemini-3.5-transcribe', supportedGenerationMethods: ['generateContent'] }, { name: 'models/gemini-nano-banana-3', supportedGenerationMethods: ['generateContent'] }, { name: 'models/gemini-live-x', supportedGenerationMethods: ['bidiGenerateContent'] }], nextPageToken: 'p2' },
+    { models: [{ name: 'models/gemini-b-flash', displayName: 'B', supportedGenerationMethods: ['generateContent'] }] }
   ];
   const urls = [];
   const fetchFn = async (url) => { urls.push(url); return { ok: true, json: async () => pages[urls.length - 1] }; };

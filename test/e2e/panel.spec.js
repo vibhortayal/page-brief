@@ -28,8 +28,8 @@ const test = base.test.extend({
       const req = route.request();
       if (req.method() === 'GET') {
         return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ models: [
-          { name: 'models/gemini-test-flash-lite', displayName: 'Test Flash-Lite', supportedGenerationMethods: ['generateContent', 'streamGenerateContent'] },
-          { name: 'models/gemini-test-flash', displayName: 'Test Flash', supportedGenerationMethods: ['generateContent', 'streamGenerateContent'] },
+          { name: 'models/gemini-test-flash-lite', displayName: 'Test Flash-Lite', supportedGenerationMethods: ['generateContent'] },
+          { name: 'models/gemini-test-flash', displayName: 'Test Flash', supportedGenerationMethods: ['generateContent'] },
           { name: 'models/text-embedding-x', supportedGenerationMethods: ['embedContent'] }] }) });
       }
       api.calls.push({ url: req.url(), headers: req.headers(), body: JSON.parse(req.postData()) });

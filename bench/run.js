@@ -26,15 +26,16 @@ function makeLimiter(gap, sleep, now) {
 
 const isDaily = (e) => /per day|perday|daily/i.test(e.message || '') || /limit:\s*0/.test(e.message || '');
 
-/** One streaming call that waits out a rate limit (HTTP 429) and tries again; a daily limit is fatal. */
+/** One streaming call that waits out a rate limit (HTTP 429) or a busy server (5xx) and tries again; a daily limit is fatal. */
 async function callWithBackoff(call, { sleep, maxWaits = 4, counter }) {
   for (let w = 0; ; w++) {
     try { return await call(); } catch (e) {
-      if (e.status !== 429) throw e;
-      if (isDaily(e)) { e.fatal = true; throw e; }
+      const busy = [500, 502, 503, 504].includes(e.status); // "high demand": Google asks you to try again shortly
+      if (e.status !== 429 && !busy) throw e;
+      if (e.status === 429 && isDaily(e)) { e.fatal = true; throw e; }
       if (w >= maxWaits) throw e;
       counter.waits++;
-      await sleep((e.retryDelayMs || 20000) + 1000);
+      await sleep(busy ? Math.min(40000, 5000 * 2 ** w) : (e.retryDelayMs || 20000) + 1000);
     }
   }
 }
