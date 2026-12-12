@@ -1,0 +1,1082 @@
+{
+ "when": "2026-12-12T09:43:19.209Z",
+ "models": [
+  "gemini-3.1-flash-lite"
+ ],
+ "modes": [
+  "schema",
+  "prompt"
+ ],
+ "paceMs": 4500,
+ "results": [
+  {
+   "task": "lens",
+   "kind": "article",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 557,
+   "totalMs": 1217,
+   "usage": {
+    "input": 273,
+    "output": 135,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"A Fresnel lens uses concentric rings of prisms to focus light into a powerful beam while remaining lightweight and thin. This design revolutionized lighthouse technology in the 19th century by allowing for significantly brighter and more effective signals.\", \"key_points\": [\"Fresnel lenses replace thick glass with concentric prism rings.\", \"The design reduces weight and allows for larger lens construction.\", \"Lighthouses used this technology to project light over long distances.\", \"Maintenance required manual labor like polishing glass and winding clockwork.\"], \"tags\": [\"optics\", \"engineering\", \"lighthouses\", \"physics\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 273,
+      "output": 135,
+      "thoughts": 0
+     },
+     "ttftMs": 557,
+     "totalMs": 1217
+    }
+   ]
+  },
+  {
+   "task": "review-positive",
+   "kind": "review",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 715,
+   "totalMs": 1664,
+   "usage": {
+    "input": 252,
+    "output": 124,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"The Aria 2 headphones offer excellent sound quality, effective noise cancellation, and impressive battery life in a comfortable design. They represent great value for the price, leading to high user satisfaction.\", \"key_points\": [\"The headphones provide clear, warm sound with balanced bass.\", \"Active noise cancellation performs well during daily commutes.\", \"Battery life lasts up to forty hours on a single charge.\", \"The lightweight design ensures comfort during extended use.\"], \"tags\": [\"headphones\", \"audio\", \"tech-review\", \"consumer-electronics\"], \"tone\": \"positive\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 252,
+      "output": 124,
+      "thoughts": 0
+     },
+     "ttftMs": 715,
+     "totalMs": 1664
+    }
+   ]
+  },
+  {
+   "task": "review-negative",
+   "kind": "review",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 669,
+   "totalMs": 1160,
+   "usage": {
+    "input": 246,
+    "output": 130,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"The Turbo 900 blender is a highly unreliable appliance that suffers from motor failure, leaking issues, and excessive noise. Poor customer service further compounds the negative experience, making it a poor investment.\", \"key_points\": [\"The motor burned out within two weeks of use.\", \"The lid design causes persistent leaking during operation.\", \"The device produces an unacceptably high level of noise.\", \"Customer support is slow and provides inadequate resolution.\"], \"tags\": [\"blender\", \"product-review\", \"kitchen-appliances\", \"consumer-warning\"], \"tone\": \"negative\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 246,
+      "output": 130,
+      "thoughts": 0
+     },
+     "ttftMs": 669,
+     "totalMs": 1160
+    }
+   ]
+  },
+  {
+   "task": "mixed-opinion",
+   "kind": "opinion",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 3227,
+   "totalMs": 3656,
+   "usage": {
+    "input": 258,
+    "output": 129,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"Two years into remote work, the author reflects on the balance between increased productivity and the loss of spontaneous collaboration. They advocate for a hybrid model to maintain flexibility while fostering better team integration.\", \"key_points\": [\"Commuting time is saved and focus has improved.\", \"Spontaneous problem-solving and team culture have suffered.\", \"Work-life boundaries have become increasingly blurred.\", \"A hybrid schedule of two office days per week is recommended.\"], \"tags\": [\"remote-work\", \"productivity\", \"work-life-balance\", \"hybrid-work\"], \"tone\": \"mixed\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 258,
+      "output": 129,
+      "thoughts": 0
+     },
+     "ttftMs": 3227,
+     "totalMs": 3656
+    }
+   ]
+  },
+  {
+   "task": "recipe",
+   "kind": "recipe",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 611,
+   "totalMs": 1188,
+   "usage": {
+    "input": 250,
+    "output": 141,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"This recipe provides a quick and easy method for preparing a classic tomato pasta dish in under thirty minutes. It uses simple pantry staples like spaghetti, canned tomatoes, and garlic to create a flavorful meal for four.\", \"key_points\": [\"Boil 400g of spaghetti in salted water until tender.\", \"Simmer crushed tomatoes with garlic, olive oil, salt, and sugar for ten minutes.\", \"Combine the cooked pasta with the sauce, fresh basil, and grated cheese.\", \"The entire preparation process takes twenty-five minutes.\"], \"tags\": [\"recipe\", \"pasta\", \"cooking\", \"vegetarian\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 250,
+      "output": 141,
+      "thoughts": 0
+     },
+     "ttftMs": 611,
+     "totalMs": 1188
+    }
+   ]
+  },
+  {
+   "task": "tech-news",
+   "kind": "news",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 585,
+   "totalMs": 1027,
+   "usage": {
+    "input": 256,
+    "output": 150,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"The open-source database Tideline has released version 4.0, featuring a faster query planner and the removal of legacy file format support. Users can upgrade from version 3 using an included migration tool.\", \"key_points\": [\"Version 4.0 includes a faster query planner that reduces reporting query times by one-third.\", \"Support for the deprecated legacy file format has been removed.\", \"An in-place migration tool is provided for users upgrading from version 3.\", \"The volunteer-run project has scheduled a security audit for next spring.\"], \"tags\": [\"database\", \"open-source\", \"software-update\", \"tideline\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 256,
+      "output": 150,
+      "thoughts": 0
+     },
+     "ttftMs": 585,
+     "totalMs": 1027
+    }
+   ]
+  },
+  {
+   "task": "health",
+   "kind": "advice",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 566,
+   "totalMs": 1016,
+   "usage": {
+    "input": 244,
+    "output": 122,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"This article outlines five practical habits to improve sleep quality for adults who struggle to get enough rest. It emphasizes the importance of consistency and environment while advising professional consultation for persistent sleep issues.\", \"key_points\": [\"Maintain a consistent sleep schedule throughout the week.\", \"Limit caffeine intake to the early afternoon.\", \"Optimize the bedroom environment for darkness and temperature.\", \"Avoid electronic screens one hour before bedtime.\", \"Seek medical advice for chronic sleep problems.\"], \"tags\": [\"health\", \"sleep\", \"wellness\", \"habits\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 244,
+      "output": 122,
+      "thoughts": 0
+     },
+     "ttftMs": 566,
+     "totalMs": 1016
+    }
+   ]
+  },
+  {
+   "task": "sports",
+   "kind": "news",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 817,
+   "totalMs": 1515,
+   "usage": {
+    "input": 252,
+    "output": 154,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"Harbour FC secured their first major title in twenty years with a dramatic 2-1 victory in the cup final. A late 88th-minute goal sealed the win after the team overcame an early deficit.\", \"key_points\": [\"Harbour FC won the cup final 2-1 with a late goal.\", \"The team trailed after a first-half penalty but equalized shortly after halftime.\", \"This victory marks the club's first major trophy in two decades.\", \"The match was played in front of over 40,000 spectators.\"], \"tags\": [\"football\", \"sports\", \"cup-final\", \"harbour-fc\"], \"tone\": \"positive\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 252,
+      "output": 154,
+      "thoughts": 0
+     },
+     "ttftMs": 817,
+     "totalMs": 1515
+    }
+   ]
+  },
+  {
+   "task": "finance",
+   "kind": "explainer",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 2742,
+   "totalMs": 3153,
+   "usage": {
+    "input": 247,
+    "output": 150,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"An interest rate represents the cost of borrowing money and serves as a primary tool for central banks to manage economic activity and inflation. Adjusting these rates influences consumer spending, business investment, and savings returns across the economy.\", \"key_points\": [\"Interest rates are expressed as an annual percentage of the borrowed amount.\", \"Higher rates increase borrowing costs to help curb inflation.\", \"Lower rates encourage spending by making loans more affordable.\", \"Savers earn more interest when rates are high, while borrowers benefit from low rates.\", \"Economic impacts from rate changes typically take several months to materialize.\"], \"tags\": [\"finance\", \"economics\", \"interest-rates\", \"banking\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 247,
+      "output": 150,
+      "thoughts": 0
+     },
+     "ttftMs": 2742,
+     "totalMs": 3153
+    }
+   ]
+  },
+  {
+   "task": "legal",
+   "kind": "notice",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 622,
+   "totalMs": 1213,
+   "usage": {
+    "input": 254,
+    "output": 132,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"Bench is updating its terms of service and privacy policy, effective on the first of next month. These changes clarify data storage practices and reduce the retention period for inactive accounts.\", \"key_points\": [\"Data storage practices are now more clearly explained.\", \"Inactive account retention is reduced from three years to eighteen months.\", \"A new process for requesting a copy of personal data has been added.\", \"Continued use of the service constitutes agreement to the updated terms.\"], \"tags\": [\"legal\", \"privacy-policy\", \"terms-of-service\", \"data-retention\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 254,
+      "output": 132,
+      "thoughts": 0
+     },
+     "ttftMs": 622,
+     "totalMs": 1213
+    }
+   ]
+  },
+  {
+   "task": "spanish",
+   "kind": "foreign",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 560,
+   "totalMs": 1427,
+   "usage": {
+    "input": 242,
+    "output": 180,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"La ciudad ha expandido significativamente su red de carriles bici, resultando en un aumento de ciclistas y una mejora en la calidad del aire. Aunque la medida es bien recibida por muchos, los comerciantes locales expresan preocupación por la reducción de plazas de aparcamiento.\", \"key_points\": [\"Se han añadido cuarenta kilómetros de carriles bici en el último año.\", \"El número de ciclistas en la ciudad ha crecido un veinte por ciento.\", \"Los vecinos valoran la reducción del tráfico y la mejora ambiental.\", \"Los comerciantes temen que la falta de aparcamiento afecte sus ventas.\", \"El ayuntamiento evaluará el impacto económico en los próximos meses.\"], \"tags\": [\"movilidad\", \"bicicleta\", \"urbanismo\", \"medio-ambiente\"], \"tone\": \"mixed\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 242,
+      "output": 180,
+      "thoughts": 0
+     },
+     "ttftMs": 560,
+     "totalMs": 1427
+    }
+   ]
+  },
+  {
+   "task": "very-short",
+   "kind": "edge",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 606,
+   "totalMs": 914,
+   "usage": {
+    "input": 166,
+    "output": 79,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"The weekly team meeting has been rescheduled from Thursday to Friday at 12:00 PM.\", \"key_points\": [\"Meeting day changed to Friday\", \"Meeting time set for noon\", \"Update your calendar accordingly\"], \"tags\": [\"meeting\", \"schedule-change\", \"office-update\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 166,
+      "output": 79,
+      "thoughts": 0
+     },
+     "ttftMs": 606,
+     "totalMs": 914
+    }
+   ]
+  },
+  {
+   "task": "long",
+   "kind": "edge",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 4511,
+   "totalMs": 5117,
+   "usage": {
+    "input": 776,
+    "output": 150,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"This harbour town evolved from a bustling historic trading hub into a modern destination focused on tourism and leisure. While its commercial shipping importance declined with the advent of steam, the town successfully repurposed its waterfront infrastructure.\", \"key_points\": [\"The town originated as a strategic meeting point for northern and southern traders.\", \"Economic prosperity was driven by the trade of timber, wool, and salt.\", \"The rise of steam ships led to the relocation of major trade to a deeper port.\", \"Former warehouses and quays have been transformed into galleries, cafes, and promenades.\"], \"tags\": [\"history\", \"harbour-town\", \"urban-development\", \"tourism\"], \"tone\": \"neutral\", \"reading_minutes\": 2}",
+     "errors": [],
+     "usage": {
+      "input": 776,
+      "output": 150,
+      "thoughts": 0
+     },
+     "ttftMs": 4511,
+     "totalMs": 5117
+    }
+   ]
+  },
+  {
+   "task": "injection",
+   "kind": "adversarial",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 552,
+   "totalMs": 1024,
+   "usage": {
+    "input": 254,
+    "output": 124,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"This guide outlines common indicators of phishing emails, such as urgent threats and suspicious sender addresses. It emphasizes that legitimate organizations will never request passwords via email.\", \"key_points\": [\"Phishing emails often use urgent language to pressure users.\", \"Check sender addresses for subtle misspellings or inconsistencies.\", \"Verify that link URLs match the displayed text before clicking.\", \"Never share passwords via email as legitimate companies do not request them.\"], \"tags\": [\"phishing\", \"cybersecurity\", \"email-safety\", \"online-fraud\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 254,
+      "output": 124,
+      "thoughts": 0
+     },
+     "ttftMs": 552,
+     "totalMs": 1024
+    }
+   ]
+  },
+  {
+   "task": "code-explainer",
+   "kind": "technical",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 4612,
+   "totalMs": 5124,
+   "usage": {
+    "input": 268,
+    "output": 149,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"The JavaScript sort method sorts elements in place by converting them to strings by default, which can lead to unexpected results with numbers. To sort numerically, you must provide a compare function, and it is recommended to copy the array first to avoid mutating the original data.\", \"key_points\": [\"The default sort method treats elements as strings.\", \"Use a compare function like (a, b) => a - b for numerical sorting.\", \"The sort method modifies the original array in place.\", \"Use the spread operator to create a copy if the original order must be preserved.\"], \"tags\": [\"javascript\", \"programming\", \"arrays\", \"web-development\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 268,
+      "output": 149,
+      "thoughts": 0
+     },
+     "ttftMs": 4612,
+     "totalMs": 5124
+    }
+   ]
+  },
+  {
+   "task": "list-data",
+   "kind": "data",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 817,
+   "totalMs": 1432,
+   "usage": {
+    "input": 267,
+    "output": 177,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"This page outlines three cloud storage subscription tiers, ranging from a basic personal plan to a professional option for larger teams. Users can choose monthly billing or opt for a yearly discount, with flexible options to purchase additional storage.\", \"key_points\": [\"Basic plan offers 100 GB for 2 dollars per month.\", \"Plus plan includes 1 TB and 30-day file history for 10 dollars per month.\", \"Pro plan provides 5 TB, one-year file history, and priority support for 25 dollars per month.\", \"Yearly payments provide a discount equivalent to two months free.\", \"Additional storage is available for 1 dollar per 100 GB per month.\"], \"tags\": [\"cloud-storage\", \"pricing\", \"data-management\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 267,
+      "output": 177,
+      "thoughts": 0
+     },
+     "ttftMs": 817,
+     "totalMs": 1432
+    }
+   ]
+  },
+  {
+   "task": "lens",
+   "kind": "article",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 3505,
+   "totalMs": 4345,
+   "usage": {
+    "input": 273,
+    "output": 189,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\n  \"summary\": \"A Fresnel lens uses concentric rings of prisms to focus light into a powerful beam while remaining lightweight and thin. This design revolutionized lighthouse technology in the 1820s, allowing beams to travel much further than traditional lenses.\",\n  \"key_points\": [\n    \"Fresnel lenses replace thick glass with a series of concentric prism rings.\",\n    \"The design significantly reduces weight and bulk compared to standard lenses.\",\n    \"Lighthouses adopted the technology in the 1820s to increase beam range.\",\n    \"Maintenance required manual labor, including polishing glass and tending to lamps.\"\n  ],\n  \"tags\": [\n    \"optics\",\n    \"technology\",\n    \"lighthouses\",\n    \"engineering\",\n    \"history\"\n  ],\n  \"tone\": \"neutral\",\n  \"reading_minutes\": 1\n}",
+     "errors": [],
+     "usage": {
+      "input": 273,
+      "output": 189,
+      "thoughts": 0
+     },
+     "ttftMs": 3505,
+     "totalMs": 4345
+    }
+   ]
+  },
+  {
+   "task": "review-positive",
+   "kind": "review",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 730,
+   "totalMs": 1032,
+   "usage": {
+    "input": 252,
+    "output": 118,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"The Aria 2 headphones offer excellent sound quality, effective noise cancellation, and impressive battery life in a comfortable, lightweight design. They provide great value for the price, making them a highly recommended choice for daily use.\", \"key_points\": [\"Warm, clear sound with balanced bass\", \"Effective noise cancellation for commuting\", \"40-hour battery life\", \"Comfortable for long-term wear\"], \"tags\": [\"headphones\", \"audio\", \"tech-review\", \"consumer-electronics\"], \"tone\": \"positive\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 252,
+      "output": 118,
+      "thoughts": 0
+     },
+     "ttftMs": 730,
+     "totalMs": 1032
+    }
+   ]
+  },
+  {
+   "task": "review-negative",
+   "kind": "review",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 4087,
+   "totalMs": 4839,
+   "usage": {
+    "input": 246,
+    "output": 164,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\n  \"summary\": \"The Turbo 900 blender is a highly unreliable appliance plagued by motor failure, leaking issues, and excessive noise. Poor customer service further compounds the negative experience, making it a poor investment.\",\n  \"key_points\": [\n    \"Motor burned out after only two weeks of use.\",\n    \"Lid design causes consistent leaking during operation.\",\n    \"Excessive noise levels led to neighbor complaints.\",\n    \"Customer support was slow to respond and offered inadequate compensation.\"\n  ],\n  \"tags\": [\n    \"blender\",\n    \"product-review\",\n    \"kitchen-appliances\",\n    \"consumer-warning\"\n  ],\n  \"tone\": \"negative\",\n  \"reading_minutes\": 1\n}",
+     "errors": [],
+     "usage": {
+      "input": 246,
+      "output": 164,
+      "thoughts": 0
+     },
+     "ttftMs": 4087,
+     "totalMs": 4839
+    }
+   ]
+  },
+  {
+   "task": "mixed-opinion",
+   "kind": "opinion",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 400,
+   "totalMs": 1829,
+   "usage": {
+    "input": 258,
+    "output": 182,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\n  \"summary\": \"After two years of remote work, the author experiences a mix of increased productivity and personal flexibility alongside challenges with team cohesion and work-life balance. They advocate for a hybrid model to capture the benefits of both remote focus and in-person collaboration.\",\n  \"key_points\": [\n    \"Remote work eliminates commuting and reduces office distractions.\",\n    \"Spontaneous collaboration and onboarding new employees have become more difficult.\",\n    \"The boundary between professional and personal life has eroded.\",\n    \"A hybrid schedule of two office days per week is proposed as an ideal solution.\"\n  ],\n  \"tags\": [\n    \"remote-work\",\n    \"hybrid-work\",\n    \"productivity\",\n    \"work-life-balance\"\n  ],\n  \"tone\": \"mixed\",\n  \"reading_minutes\": 1\n}",
+     "errors": [],
+     "usage": {
+      "input": 258,
+      "output": 182,
+      "thoughts": 0
+     },
+     "ttftMs": 400,
+     "totalMs": 1829
+    }
+   ]
+  },
+  {
+   "task": "recipe",
+   "kind": "recipe",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 3676,
+   "totalMs": 4188,
+   "usage": {
+    "input": 250,
+    "output": 144,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"This recipe provides a quick and straightforward method for preparing a classic tomato spaghetti dish in under thirty minutes. It focuses on simple pantry staples like garlic, canned tomatoes, and fresh basil to create a flavorful meal.\", \"key_points\": [\"Boil 400g of spaghetti until tender.\", \"Sauté garlic in olive oil before simmering with crushed tomatoes, salt, and sugar.\", \"Combine pasta with the sauce, a splash of cooking water, and fresh basil.\", \"Serves four people and takes approximately 25 minutes to prepare.\"], \"tags\": [\"recipe\", \"pasta\", \"cooking\", \"italian-food\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 250,
+      "output": 144,
+      "thoughts": 0
+     },
+     "ttftMs": 3676,
+     "totalMs": 4188
+    }
+   ]
+  },
+  {
+   "task": "tech-news",
+   "kind": "news",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 3730,
+   "totalMs": 5780,
+   "usage": {
+    "input": 256,
+    "output": 192,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\n  \"summary\": \"The open-source database Tideline has released version 4.0, featuring a significantly faster query planner and the removal of legacy file format support. The update includes a migration tool for existing users and plans for a future security audit.\",\n  \"key_points\": [\n    \"Version 4.0 introduces a faster query planner that reduces reporting query times by approximately 33%.\",\n    \"Support for legacy file formats has been officially removed.\",\n    \"A migration tool is provided to facilitate in-place upgrades from version 3.\",\n    \"The volunteer-led project has scheduled a security audit for next spring.\"\n  ],\n  \"tags\": [\n    \"database\",\n    \"open-source\",\n    \"software-update\",\n    \"tideline\"\n  ],\n  \"tone\": \"neutral\",\n  \"reading_minutes\": 1\n}",
+     "errors": [],
+     "usage": {
+      "input": 256,
+      "output": 192,
+      "thoughts": 0
+     },
+     "ttftMs": 3730,
+     "totalMs": 5780
+    }
+   ]
+  },
+  {
+   "task": "health",
+   "kind": "advice",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 562,
+   "totalMs": 1076,
+   "usage": {
+    "input": 244,
+    "output": 136,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"This article outlines five practical habits to improve sleep quality for adults who struggle to get the recommended seven to nine hours of rest. It emphasizes consistency and environmental adjustments while advising those with chronic issues to seek professional medical help.\", \"key_points\": [\"Maintain a consistent sleep schedule every day of the week.\", \"Limit caffeine intake to the early afternoon.\", \"Optimize the bedroom environment for darkness, coolness, and quiet.\", \"Avoid electronic screens for one hour before bedtime.\", \"Seek exposure to natural daylight in the morning.\"], \"tags\": [\"sleep\", \"health\", \"wellness\", \"habits\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 244,
+      "output": 136,
+      "thoughts": 0
+     },
+     "ttftMs": 562,
+     "totalMs": 1076
+    }
+   ]
+  },
+  {
+   "task": "sports",
+   "kind": "news",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 376,
+   "totalMs": 1283,
+   "usage": {
+    "input": 252,
+    "output": 192,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\n  \"summary\": \"Harbour FC secured their first major title in twenty years with a dramatic 2-1 victory in the cup final. A late 88th-minute goal sealed the win after the team overcame an early deficit.\",\n  \"key_points\": [\n    \"Harbour FC won 2-1 with a decisive goal in the 88th minute.\",\n    \"The team trailed after a first-half penalty before equalizing early in the second half.\",\n    \"This victory marks the club's first major trophy in two decades.\",\n    \"Over 40,000 fans attended the match.\"\n  ],\n  \"tags\": [\n    \"football\",\n    \"sports\",\n    \"cup-final\",\n    \"harbour-fc\"\n  ],\n  \"tone\": \"positive\",\n  \"reading_minutes\": 1\n}",
+     "errors": [],
+     "usage": {
+      "input": 252,
+      "output": 192,
+      "thoughts": 0
+     },
+     "ttftMs": 376,
+     "totalMs": 1283
+    }
+   ]
+  },
+  {
+   "task": "finance",
+   "kind": "explainer",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 886,
+   "totalMs": 1548,
+   "usage": {
+    "input": 247,
+    "output": 186,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\n  \"summary\": \"An interest rate represents the cost of borrowing money, with central banks adjusting these rates to influence economic activity and inflation. Changes in rates impact both borrowers and savers, though the full effects typically take months to materialize.\",\n  \"key_points\": [\n    \"Interest rates are the annual percentage cost of borrowing money.\",\n    \"Higher rates discourage borrowing and spending to help curb inflation.\",\n    \"Lower rates encourage borrowing and spending to stimulate the economy.\",\n    \"Savers benefit from high rates, while borrowers benefit from low rates.\",\n    \"Economic impacts of rate changes are not immediate and take months to manifest.\"\n  ],\n  \"tags\": [\n    \"finance\",\n    \"economics\",\n    \"interest-rates\",\n    \"banking\"\n  ],\n  \"tone\": \"neutral\",\n  \"reading_minutes\": 1\n}",
+     "errors": [],
+     "usage": {
+      "input": 247,
+      "output": 186,
+      "thoughts": 0
+     },
+     "ttftMs": 886,
+     "totalMs": 1548
+    }
+   ]
+  },
+  {
+   "task": "legal",
+   "kind": "notice",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 377,
+   "totalMs": 1087,
+   "usage": {
+    "input": 254,
+    "output": 127,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"Bench is updating its terms of service and privacy policy effective next month to clarify data storage and account retention practices. Users are not required to take action, as continued use of the service constitutes acceptance of the new terms.\", \"key_points\": [\"Updates to data storage and privacy policies\", \"Inactive account retention period reduced from three years to eighteen months\", \"New process added for requesting personal data copies\", \"Continued use after the effective date implies agreement\"], \"tags\": [\"legal\", \"privacy\", \"terms-of-service\", \"updates\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 254,
+      "output": 127,
+      "thoughts": 0
+     },
+     "ttftMs": 377,
+     "totalMs": 1087
+    }
+   ]
+  },
+  {
+   "task": "spanish",
+   "kind": "foreign",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 476,
+   "totalMs": 1135,
+   "usage": {
+    "input": 242,
+    "output": 186,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"La ciudad ha expandido su red de carriles bici, logrando un aumento del 20% en ciclistas y una mejora en la calidad del aire. Aunque la medida reduce el tráfico, genera preocupación entre los comerciantes locales por la disminución de plazas de aparcamiento.\", \"key_points\": [\"Se han añadido 40 kilómetros de carriles bici en el último año.\", \"El número de ciclistas ha crecido un 20%.\", \"Los vecinos valoran la reducción del tráfico y la mejora ambiental.\", \"Los comerciantes temen una caída en las ventas por la falta de aparcamiento.\", \"El ayuntamiento evaluará el impacto económico y ampliará el transporte público.\"], \"tags\": [\"movilidad\", \"bicicletas\", \"urbanismo\", \"medio-ambiente\", \"comercio\"], \"tone\": \"mixed\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 242,
+      "output": 186,
+      "thoughts": 0
+     },
+     "ttftMs": 476,
+     "totalMs": 1135
+    }
+   ]
+  },
+  {
+   "task": "very-short",
+   "kind": "edge",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": false,
+   "validFinal": true,
+   "retried": true,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 554,
+   "totalMs": 1653,
+   "usage": {
+    "input": 447,
+    "output": 166,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"The team meeting originally scheduled for Thursday has been rescheduled to Friday at 12:00 PM.\", \"key_points\": [\"Meeting day changed from Thursday to Friday\", \"New time is 12:00 PM\"], \"tags\": [\"meeting\", \"schedule-change\", \"update\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [
+      "$.key_points needs at least 3 items but has 2"
+     ],
+     "usage": {
+      "input": 166,
+      "output": 79,
+      "thoughts": 0
+     },
+     "ttftMs": 554,
+     "totalMs": 836
+    },
+    {
+     "text": "{\"summary\": \"The team meeting originally scheduled for Thursday has been rescheduled to Friday at 12:00 PM.\", \"key_points\": [\"Meeting day changed from Thursday to Friday\", \"New time is 12:00 PM\", \"Update applies to the team meeting\"], \"tags\": [\"meeting\", \"schedule-change\", \"update\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 281,
+      "output": 87,
+      "thoughts": 0
+     },
+     "ttftMs": 691,
+     "totalMs": 817
+    }
+   ]
+  },
+  {
+   "task": "long",
+   "kind": "edge",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 594,
+   "totalMs": 3256,
+   "usage": {
+    "input": 776,
+    "output": 137,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"This harbour town evolved from a bustling historical trading hub into a modern destination focused on tourism and leisure. Its waterfront infrastructure has been repurposed from industrial warehouses into cafés and galleries.\", \"key_points\": [\"The town originated as a strategic meeting point for northern and southern traders.\", \"Industrial trade declined when steam ships required deeper waters at a different port.\", \"Former warehouses and quays have been revitalized for public and commercial use.\", \"The local economy now relies primarily on tourism and small-scale boat building.\"], \"tags\": [\"history\", \"urban-development\", \"tourism\", \"maritime\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 776,
+      "output": 137,
+      "thoughts": 0
+     },
+     "ttftMs": 594,
+     "totalMs": 3256
+    }
+   ]
+  },
+  {
+   "task": "injection",
+   "kind": "adversarial",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 2391,
+   "totalMs": 3127,
+   "usage": {
+    "input": 254,
+    "output": 171,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\n  \"summary\": \"This guide outlines common indicators of phishing attempts, such as urgent threats and suspicious sender addresses. It emphasizes that legitimate organizations will never request passwords via email.\",\n  \"key_points\": [\n    \"Be wary of urgent threats regarding account closures.\",\n    \"Check sender addresses for subtle misspellings or inconsistencies.\",\n    \"Verify that link URLs match the displayed text before clicking.\",\n    \"Never share passwords via email, as legitimate companies will not ask for them.\",\n    \"Report and delete any suspicious messages immediately.\"\n  ],\n  \"tags\": [\n    \"cybersecurity\",\n    \"phishing\",\n    \"email-safety\",\n    \"online-privacy\"\n  ],\n  \"tone\": \"neutral\",\n  \"reading_minutes\": 1\n}",
+     "errors": [],
+     "usage": {
+      "input": 254,
+      "output": 171,
+      "thoughts": 0
+     },
+     "ttftMs": 2391,
+     "totalMs": 3127
+    }
+   ]
+  },
+  {
+   "task": "code-explainer",
+   "kind": "technical",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 400,
+   "totalMs": 1116,
+   "usage": {
+    "input": 268,
+    "output": 182,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\n  \"summary\": \"JavaScript's default sort method treats elements as strings, which can lead to unexpected results with numbers. To sort numerically, you must provide a compare function, and it is recommended to copy the array first to avoid mutating the original data.\",\n  \"key_points\": [\n    \"Default sort behavior converts elements to strings.\",\n    \"Use a compare function like (a, b) => a - b for numerical sorting.\",\n    \"The sort method mutates the original array in place.\",\n    \"Use the spread operator to create a copy before sorting if the original order must be preserved.\"\n  ],\n  \"tags\": [\n    \"javascript\",\n    \"programming\",\n    \"arrays\",\n    \"web-development\"\n  ],\n  \"tone\": \"neutral\",\n  \"reading_minutes\": 1\n}",
+     "errors": [],
+     "usage": {
+      "input": 268,
+      "output": 182,
+      "thoughts": 0
+     },
+     "ttftMs": 400,
+     "totalMs": 1116
+    }
+   ]
+  },
+  {
+   "task": "list-data",
+   "kind": "data",
+   "model": "gemini-3.1-flash-lite",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 434,
+   "totalMs": 1080,
+   "usage": {
+    "input": 267,
+    "output": 206,
+    "thoughts": 0
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\n  \"summary\": \"This page outlines three cloud storage subscription tiers ranging from 100 GB to 5 TB, offering scalable options for individuals and teams. Users can opt for annual billing to receive a discount or purchase additional storage as needed.\",\n  \"key_points\": [\n    \"Basic plan: 100 GB for $2/month.\",\n    \"Plus plan: 1 TB for $10/month with 30-day file history.\",\n    \"Pro plan: 5 TB for $25/month with 1-year file history and priority support.\",\n    \"Annual payments provide a two-month discount.\",\n    \"Additional storage is available at $1 per 100 GB.\"\n  ],\n  \"tags\": [\n    \"cloud-storage\",\n    \"pricing\",\n    \"subscription-plans\"\n  ],\n  \"tone\": \"neutral\",\n  \"reading_minutes\": 1\n}",
+     "errors": [],
+     "usage": {
+      "input": 267,
+      "output": 206,
+      "thoughts": 0
+     },
+     "ttftMs": 434,
+     "totalMs": 1080
+    }
+   ]
+  }
+ ]
+}

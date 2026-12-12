@@ -155,11 +155,20 @@ async function main() {
   if (missing.length) { console.error('Not available with your key: ' + missing.join(', ') + '\n' + Object.entries(available).filter(([, l]) => l.length).map(([p, l]) => p + ' can call:\n  ' + l.join('\n  ')).join('\n')); process.exit(3); }
   const tasks = TASKS.slice(0, limit);
   console.log('Running ' + tasks.length + ' tasks on ' + models.join(' and ') + ', ' + modes.join(' and ') + ' mode (about ' + Math.ceil(tasks.length * models.length * modes.length * 1.1 * paceMs / 60000) + ' min)');
-  const results = await runAll({ tasks, models, modes, apiKey, fetchFn: fetch, paceMs, onResult: (r) => console.log((r.success ? 'ok   ' : 'FAIL ') + r.model + ' [' + r.mode + '] ' + r.task + (r.error ? ' ' + r.error : r.retried ? ' (retried)' : '')) });
-  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  // The raw file is rewritten after every task, so a stopped or crashed run keeps what it finished.
   const dir = path.join(__dirname, 'results');
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'raw-' + stamp + '.json'), JSON.stringify({ when: new Date().toISOString(), models, modes, paceMs, results }, null, 1));
+  const rawPath = path.join(dir, 'raw-' + new Date().toISOString().replace(/[:.]/g, '-') + '.json');
+  const when = new Date().toISOString();
+  const done = [];
+  await runAll({
+    tasks, models, modes, apiKey, fetchFn: fetch, paceMs,
+    onResult: (r) => {
+      done.push(r);
+      fs.writeFileSync(rawPath, JSON.stringify({ when, models, modes, paceMs, results: done }, null, 1));
+      console.log((r.success ? 'ok   ' : 'FAIL ') + r.model + ' [' + r.mode + '] ' + r.task + (r.error ? ' ' + r.error : r.retried ? ' (retried)' : ''));
+    }
+  });
   const merged = mergeRaw(dir);
   fs.writeFileSync(path.join(dir, 'RESULTS.md'), markdown({ ...merged, prices }));
   console.log('\n' + R.table(R.summarize(merged.results, prices)) + '\n\nWritten to bench/results/RESULTS.md (all runs in bench/results/ merged)');
