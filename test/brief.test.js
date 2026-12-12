@@ -81,3 +81,36 @@ test('the prompt treats page text as material, and says whether it was a selecti
   assert.match(B.userPrompt(doc), /Page text:/);
   assert.match(B.userPrompt(doc), /Address: https:\/\/example\.test\/a/);
 });
+
+test('the loop reports each of its five steps as it happens: send, parse, validate each field, send the errors back, hand over', async () => {
+  const bad = JSON.stringify({ ...good, tone: 'happy', key_points: ['only one point'] });
+  const events = [];
+  const s = scripted(bad, 'not json');
+  const r = await B.runBrief({ generate: s.generate, doc, onStep: (e) => events.push(e) });
+  assert.equal(r.ok, false);
+  assert.deepEqual(events.map((e) => e.step + (e.attempt ? '.' + e.attempt : '')), ['1.1', '2.1', '3.1', '4.2', '1.2', '2.2', '5']);
+  assert.equal(events[0].messages.length, 1);
+  assert.equal(events[1].ok, true); assert.equal(events[1].text, bad);
+  const f = events[2].fields;
+  assert.deepEqual(f.map((x) => x.field), ['summary', 'key_points', 'tags', 'tone', 'reading_minutes']);
+  assert.deepEqual(f.map((x) => x.ok), [true, false, true, false, true]);
+  assert.match(f[1].errors[0], /needs at least 3 items but has 1/);
+  assert.match(f[3].errors[0], /must be one of/);
+  assert.match(events[3].message, /Your reply failed validation/);
+  assert.equal(events[4].messages.length, 3); // the second request carries the bad reply and the errors
+  assert.equal(events[5].ok, false); assert.match(events[5].error, /not valid JSON/);
+  assert.equal(events[6].attempts, 2);
+});
+
+test('a valid first reply reports only steps 1 to 3, all fields ok', async () => {
+  const events = [];
+  await B.runBrief({ generate: scripted(JSON.stringify(good)).generate, doc, onStep: (e) => events.push(e) });
+  assert.deepEqual(events.map((e) => e.step), [1, 2, 3]);
+  assert.equal(events[2].valid, true);
+  assert.ok(events[2].fields.every((x) => x.ok));
+});
+
+test('fieldReport puts unknown properties under "(other)"', () => {
+  const rows = B.fieldReport(['$.mood is not allowed (unknown property)', '$.tags[0] does not match ^[a-z0-9-]{2,24}$ (got "A B")']);
+  assert.deepEqual(rows.map((x) => x.field + ':' + x.ok), ['summary:true', 'key_points:true', 'tags:false', 'tone:true', 'reading_minutes:true', '(other):false']);
+});

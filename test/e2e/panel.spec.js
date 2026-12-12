@@ -85,7 +85,9 @@ test('a valid first reply: streamed text, a brief, "Valid on the first try", one
   await expect(panel.locator('#raw')).toContainText('"summary"');
   await expect(panel.locator('#stats')).toContainText('gemini-test-flash-lite');
   await expect(panel.locator('#stats')).toContainText('120 tokens in, 60 out · 1 chunks · 1 call');
-  await expect(panel.locator('#problems')).toBeHidden();
+  await expect(panel.locator('#steps .t')).toHaveCount(3); // sent, parsed, validated: no retry
+  await expect(panel.locator('#steps .t.ok')).toHaveCount(2);
+  await expect(panel.locator('#steps .t').nth(2)).toContainText('All 5 fields match the schema');
   expect(api.calls.length).toBe(1);
   const c = api.calls[0];
   expect(c.url).toContain('models/gemini-test-flash-lite:streamGenerateContent?alt=sse');
@@ -102,9 +104,17 @@ test('an invalid reply is retried once with the error message, then accepted', a
   await withKey(panel);
   await panel.locator('#brief').click();
   await expect(panel.locator('#badge')).toHaveText('Fixed on the retry');
-  await expect(panel.locator('#problems')).toBeVisible();
-  await expect(panel.locator('#errors')).toContainText('$.tone must be one of');
-  await expect(panel.locator('#errors')).toContainText('$.key_points needs at most 5 items but has 7');
+  await expect(panel.locator('#trace')).toBeVisible();
+  await expect(panel.locator('#steps h3')).toHaveText(['Attempt 1 of 2', 'Attempt 2 of 2']);
+  const cards = panel.locator('#steps .t');
+  await expect(cards.nth(2)).toContainText('2 of 5 fields do not match');
+  await expect(cards.nth(2)).toContainText('key_points');
+  await expect(cards.nth(2)).toContainText('must be one of');
+  await expect(cards.nth(2)).toContainText('needs at most 5 items but has 7');
+  await expect(cards.nth(3)).toContainText('Send the error message back');
+  await expect(cards.nth(3)).toContainText('Your reply failed validation');
+  await expect(cards.nth(4)).toContainText('Ask again, with the errors');
+  await expect(cards.last()).toContainText('All 5 fields match the schema');
   await expect(panel.locator('#stats')).toContainText('2 calls');
   expect(api.calls.length).toBe(2);
   const msgs = api.calls[1].body.contents;
@@ -167,7 +177,8 @@ test('prompt-only mode sends no response schema, so the model can really break i
   await panel.locator('#promptOnly').check();
   await panel.locator('#brief').click();
   await expect(panel.locator('#badge')).toHaveText('Fixed on the retry');
-  await expect(panel.locator('#errors')).toContainText('$.key_points needs at least 3 items but has 2');
+  await expect(panel.locator('#steps .t').nth(2)).toContainText('needs at least 3 items but has 2');
+  await expect(panel.locator('#steps .t').first()).toContainText('in words only');
   expect(api.calls[0].body.generationConfig.responseSchema).toBeUndefined();
   expect(api.calls[0].body.systemInstruction.parts[0].text).not.toContain('7 key_points');
   expect(api.calls[1].body.generationConfig.responseSchema).toBeUndefined();
@@ -224,4 +235,30 @@ test('no hand-off box when the reply was fine, or fixed by the retry', async ({ 
   await panel.locator('#brief').click();
   await expect(panel.locator('#badge')).toHaveText('Fixed on the retry');
   await expect(panel.locator('#handoff')).toBeHidden();
+});
+
+test('the loop trace shows the five steps, and the schema can be opened', async ({ panel, api }) => {
+  api.replies = ['not json at all', JSON.stringify({ ...GOOD, tags: ['Bad Tag'] })];
+  await withKey(panel);
+  await panel.locator('#demoBreakAll').check();
+  await panel.locator('#brief').click();
+  await expect(panel.locator('#handoff')).toBeVisible();
+  const cards = panel.locator('#steps .t');
+  await expect(cards).toHaveCount(7);
+  await expect(cards.nth(0)).toContainText('Send the prompt and the schema');
+  await expect(cards.nth(1)).toContainText('Parse the reply as JSON');
+  await expect(cards.nth(1)).toContainText('not valid JSON');
+  await expect(cards.nth(2)).toContainText('Send the error message back');
+  await expect(cards.nth(3)).toContainText('Ask again, with the errors');
+  await expect(cards.nth(4)).toContainText('Parse the reply as JSON');
+  await expect(cards.nth(5)).toContainText('Validate each field');
+  await expect(cards.nth(5)).toContainText('1 of 5 fields do not match');
+  await expect(cards.nth(5)).toContainText('tags');
+  await expect(cards.nth(6)).toContainText('Still failing after 2 tries: hand the case to a person');
+  await panel.locator('#schemaDetails summary').click();
+  await expect(panel.locator('#schemaDetails pre')).toContainText('"reading_minutes"');
+  // The demo switch broke both attempts: the schema was not sent on either.
+  expect(api.calls[0].body.generationConfig.responseSchema).toBeUndefined();
+  expect(api.calls[1].body.generationConfig.responseSchema).toBeUndefined();
+  expect(api.calls.length).toBe(2);
 });

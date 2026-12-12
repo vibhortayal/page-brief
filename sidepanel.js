@@ -5,12 +5,13 @@ const G = self.PageBriefGemini, B = self.PageBrief, S = self.PageBriefSchema;
 const GEMINI_SCHEMA = S.toGeminiSchema(S.BRIEF_SCHEMA);
 const BREAK_NOTE = '\nFor this demo, ignore the limits above: give 7 key_points and set tone to "excited".';
 let busy = false;
+const SCHEMA_TEXT = JSON.stringify(S.BRIEF_SCHEMA, null, 2);
 
 function setStatus(text, isError) { $('status').textContent = text; $('status').className = isError ? 'err' : 'muted'; }
 
 async function settings() {
-  const got = await chrome.storage.local.get(['apiKey', 'model', 'demoBreak', 'promptOnly']);
-  return { apiKey: got.apiKey || '', model: got.model || '', demoBreak: !!got.demoBreak, promptOnly: !!got.promptOnly };
+  const got = await chrome.storage.local.get(['apiKey', 'model', 'demoBreak', 'demoBreakAll', 'promptOnly']);
+  return { apiKey: got.apiKey || '', model: got.model || '', demoBreak: !!got.demoBreak, demoBreakAll: !!got.demoBreakAll, promptOnly: !!got.promptOnly };
 }
 
 function fillModels(models, chosen) {
@@ -69,13 +70,58 @@ async function readPage() {
 }
 
 function reset() {
-  ['live', 'result', 'problems', 'handoff'].forEach((id) => { $(id).hidden = true; });
-  $('raw').textContent = ''; $('stats').textContent = '';
+  ['live', 'result', 'trace', 'handoff'].forEach((id) => { $(id).hidden = true; });
+  $('raw').textContent = ''; $('stats').textContent = ''; $('steps').textContent = '';
 }
 
 function listInto(ul, items) {
   ul.textContent = '';
   items.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+}
+
+/** One card in the loop trace. lines: [{ text, ok, why }] shown as a check list; pre: raw text; schema: a collapsible copy of the schema. */
+function addStep(n, title, state, o = {}) {
+  $('trace').hidden = false;
+  const card = document.createElement('div'); card.className = 't ' + state;
+  const num = document.createElement('span'); num.className = 'n'; num.textContent = n;
+  const body = document.createElement('div'); body.className = 'body';
+  const b = document.createElement('b'); b.textContent = title; body.appendChild(b);
+  if (o.sub) { const p = document.createElement('div'); p.className = 'sub'; p.textContent = o.sub; body.appendChild(p); }
+  if (o.lines) {
+    const ul = document.createElement('ul');
+    o.lines.forEach((l) => { const li = document.createElement('li'); li.className = l.ok ? 'f-ok' : 'f-bad'; li.textContent = l.text; if (l.why) { const w = document.createElement('span'); w.className = 'why'; w.textContent = l.why; li.appendChild(w); } ul.appendChild(li); });
+    body.appendChild(ul);
+  }
+  if (o.pre) { const pre = document.createElement('pre'); pre.textContent = o.pre; body.appendChild(pre); }
+  if (o.schema) { const d = document.createElement('details'); d.id = 'schemaDetails'; const sm = document.createElement('summary'); sm.textContent = 'The schema'; const pre = document.createElement('pre'); pre.textContent = SCHEMA_TEXT; d.append(sm, pre); body.appendChild(d); }
+  card.append(num, body);
+  $('steps').appendChild(card);
+  card.scrollIntoView({ block: 'nearest' });
+  return card;
+}
+
+/** The five steps of the loop, shown as they happen. */
+function showStep(e, ctx) {
+  if (e.step === 1) {
+    const h = document.createElement('h3'); h.textContent = 'Attempt ' + e.attempt + ' of 2'; $('steps').appendChild(h);
+    const sent = ctx.schemaSent(e.attempt);
+    addStep(1, e.attempt === 1 ? 'Send the prompt and the schema' : 'Ask again, with the errors', 'wait', {
+      sub: e.attempt === 1 ? 'Rules, the page text (' + ctx.doc.text.length + ' characters), ' + (sent ? 'and the schema, sent to the API' : 'and the schema in words only: the API is not told') : 'Same request, plus the bad reply and the errors (' + e.messages.length + ' messages)',
+      schema: e.attempt === 1
+    });
+  } else if (e.step === 2) {
+    addStep(2, 'Parse the reply as JSON', e.ok ? 'ok' : 'bad', { sub: e.ok ? 'It parses.' : e.error, pre: e.text });
+  } else if (e.step === 3) {
+    const bad = e.fields.filter((f) => !f.ok);
+    addStep(3, 'Validate each field', e.valid ? 'ok' : 'bad', {
+      sub: e.valid ? 'All ' + e.fields.length + ' fields match the schema.' : bad.length + ' of ' + e.fields.length + ' fields do not match.',
+      lines: e.fields.map((f) => ({ text: f.field, ok: f.ok, why: f.errors.map((x) => x.replace(/^\$\.[a-z_]+/, '').trim()).join('; ') }))
+    });
+  } else if (e.step === 4) {
+    addStep(4, 'Send the error message back', 'bad', { sub: 'The model gets its own bad reply and this:', pre: e.message });
+  } else if (e.step === 5) {
+    addStep(5, 'Still failing after ' + e.attempts + ' tries: hand the case to a person', 'bad', { sub: 'No more retries. The reply is below, to correct by hand.' });
+  }
 }
 
 function renderValue(v) {
@@ -111,7 +157,6 @@ function useFix() {
   const c = B.check($('fix').value);
   if (c.errors.length) return;
   $('handoff').hidden = true;
-  $('problems').hidden = true;
   $('result').hidden = false;
   $('badge').className = 'badge retry';
   $('badge').textContent = 'Fixed by a person';
@@ -151,6 +196,7 @@ async function brief() {
   if (!model) { setStatus('Pick a model (press Refresh).', true); return; }
   busy = true; $('brief').disabled = true; reset();
   let chunks = 0;
+  const breaks = (attempt) => s.demoBreakAll || (s.demoBreak && attempt === 1);
   try {
     setStatus('Reading the page…');
     const doc = await readPage();
@@ -159,17 +205,17 @@ async function brief() {
     $('live').hidden = false;
     const run = await B.runBrief({
       doc,
-      onAttempt: (n, info) => {
+      onAttempt: (n) => {
         chunks = 0;
         $('raw').textContent = '';
         if (n === 2) {
           $('liveTitle').textContent = 'Retrying with the error message';
-          $('problems').hidden = false; listInto($('errors'), info.errors);
           setStatus('The first reply broke the schema. Asking once more with the errors…');
         } else $('liveTitle').textContent = 'Reply, as it arrives';
       },
+      onStep: (e) => showStep(e, { doc, schemaSent: (a) => !breaks(a) && !s.promptOnly }),
       generate: (messages, info) => {
-        const breakIt = s.demoBreak && info.attempt === 1;
+        const breakIt = breaks(info.attempt);
         return G.streamGenerate({
           model, apiKey: s.apiKey, messages, system: breakIt ? info.system + BREAK_NOTE : info.system,
           schema: breakIt || s.promptOnly ? null : GEMINI_SCHEMA,
@@ -196,6 +242,7 @@ $('saveKey').addEventListener('click', async () => {
 $('reload').addEventListener('click', refreshModels);
 $('model').addEventListener('change', () => chrome.storage.local.set({ model: $('model').value }));
 $('demoBreak').addEventListener('change', () => chrome.storage.local.set({ demoBreak: $('demoBreak').checked }));
+$('demoBreakAll').addEventListener('change', () => chrome.storage.local.set({ demoBreakAll: $('demoBreakAll').checked }));
 $('promptOnly').addEventListener('change', () => chrome.storage.local.set({ promptOnly: $('promptOnly').checked }));
 $('brief').addEventListener('click', brief);
 $('fix').addEventListener('input', checkFix);
@@ -205,6 +252,7 @@ $('copyReport').addEventListener('click', copyReport);
 (async () => {
   const s = await settings();
   $('demoBreak').checked = s.demoBreak;
+  $('demoBreakAll').checked = s.demoBreakAll;
   $('promptOnly').checked = s.promptOnly;
   if (s.apiKey) $('key').placeholder = 'Saved. Paste a new one to replace it.';
   fillModels([], s.model);

@@ -6,6 +6,30 @@ A Chrome extension that gives you a short, structured brief of the page you are 
 { "summary": "...", "key_points": ["3 to 5 items"], "tags": ["1 to 5 lowercase tags"], "tone": "neutral | positive | negative | mixed", "reading_minutes": 4 }
 ```
 
+## The schema
+
+Every reply is one JSON object with exactly these five fields (no others). The schema is in `lib/schema.js`.
+
+| Field | Rule |
+|---|---|
+| `summary` | string, 20 to 400 characters |
+| `key_points` | array of 3 to 5 strings, each 5 to 200 characters |
+| `tags` | array of 1 to 5 strings, each matching `^[a-z0-9-]{2,24}$` (lowercase letters, digits, hyphens) |
+| `tone` | one of `neutral`, `positive`, `negative`, `mixed` |
+| `reading_minutes` | whole number, 1 to 60 |
+
+Gemini accepts only a simplified schema, so the copy sent to the API leaves out the tag pattern, the string lengths and the no-extra-fields rule. The extension's own validator checks all of them on every reply.
+
+## The loop
+
+The side panel shows each step as it happens, with the real data:
+
+1. **Send the prompt and the schema.**
+2. **Parse the reply as JSON.**
+3. **Validate each field against the schema** (a pass or fail per field, with the exact error).
+4. **If it fails, send the error message back and ask again.** One retry, so two attempts in all.
+5. **If it still fails, hand the case to a person.**
+
 Built for Assignment 2 (LLM calls from a Chrome extension: streaming, structured output, validation and retry, and a baseline comparison of two models). The extension itself uses only the Gemini **free tier**; the benchmark compares one Gemini model with one Muse model.
 
 ## Use it
@@ -14,7 +38,7 @@ Built for Assignment 2 (LLM calls from a Chrome extension: streaming, structured
 2. `chrome://extensions` → **Developer mode** → **Load unpacked** → pick this folder.
 3. Click the Page Brief button. Paste the key in the side panel, press **Refresh** to load the models your key can call, pick one, and press **Brief this page**. Select some text first to brief only that.
 
-The **Demo** tick box makes the first reply invalid on purpose so you can watch the retry happen.
+Two **Demo** tick boxes break replies on purpose: the first makes only the first reply invalid (watch the retry fix it), the second makes every reply invalid (watch the hand-off to a person).
 
 ## How it works
 
@@ -25,7 +49,7 @@ The **Demo** tick box makes the first reply invalid on purpose so you can watch 
 | Validate every reply against the schema (strict JSON, no code fences, no extra properties) | `lib/schema.js` |
 | On failure, retry **once**: the model sees its bad reply and the list of errors | `lib/brief.js` (`runBrief`) |
 | If the retry fails too, **hand the case to a person**: the last reply opens in an editable box with the same checks running as they type, plus a "Copy report" button (replies and errors, not the page text) | `sidepanel.js` (`showHandoff`), `lib/brief.js` (`report`) |
-| Show the brief, how many calls it took, tokens and time | `sidepanel.js` |
+| Show each step of the loop as a trace in the panel, then the brief, how many calls it took, tokens and time | `sidepanel.js` (`showStep`) |
 
 The validator is written by hand on purpose: the usual one (Ajv) builds code with `new Function`, which Chrome's Manifest V3 extension pages do not allow.
 

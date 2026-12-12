@@ -15,6 +15,7 @@
   <label for="model">Model</label>
   <div class="row"><select id="model" aria-label="Model"></select><button id="reload" type="button" title="Ask Google which models this key can use">Refresh</button></div>
   <label class="check"><input id="demoBreak" type="checkbox"> Demo: make the first reply invalid, to show the retry</label>
+  <label class="check"><input id="demoBreakAll" type="checkbox"> Demo: make every reply invalid, to show the hand-off to a person</label>
   <label class="check"><input id="promptOnly" type="checkbox"> Prompt only: do not send the schema to the API (real failures happen more often)</label>
 </section>
 
@@ -26,17 +27,17 @@
   <pre id="raw" aria-live="off"></pre>
 </section>
 
+<section id="trace" hidden>
+  <h2>The loop</h2>
+  <div id="steps"></div>
+</section>
+
 <section id="result" hidden>
   <div id="badge" class="badge"></div>
   <p id="summary" class="summary"></p>
   <ul id="points"></ul>
   <p id="tags" class="tags"></p>
   <p id="meta" class="muted"></p>
-</section>
-
-<section id="problems" hidden>
-  <h2>Why the first reply was rejected</h2>
-  <ul id="errors"></ul>
 </section>
 
 <section id="handoff" hidden>
