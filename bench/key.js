@@ -33,6 +33,6 @@ function readSecret(root, name, configFile, home) {
 }
 
 const readKey = (root, home) => readSecret(root, 'GEMINI_API_KEY', 'key', home);
-const readOllamaKey = (root, home) => readSecret(root, 'OLLAMA_API_KEY', 'ollama-key', home);
+const readMuseKey = (root, home) => readSecret(root, 'MUSE_API_KEY', 'muse-key', home);
 
-module.exports = { readKey, readOllamaKey, readSecret, fromEnvFile };
+module.exports = { readKey, readMuseKey, readSecret, fromEnvFile };

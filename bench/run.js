@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const G = require('../lib/gemini.js');
-const O = require('../lib/ollama.js');
+const O = require('../lib/openai.js');
 const B = require('../lib/brief.js');
 const S = require('../lib/schema.js');
 const { TASKS } = require('./tasks.js');
@@ -41,9 +41,9 @@ async function callWithBackoff(call, { sleep, maxWaits = 6, counter }) {
   }
 }
 
-/** 'ollama:name' runs on Ollama; anything else is a Gemini model id. */
-const providerOf = (m) => (m.startsWith('ollama:') ? 'ollama' : 'gemini');
-const bareId = (m) => m.replace(/^ollama:/, '');
+/** 'muse:name' runs on Meta's Muse API; anything else is a Gemini model id. */
+const providerOf = (m) => (m.startsWith('muse:') ? 'muse' : 'gemini');
+const bareId = (m) => m.replace(/^muse:/, '');
 
 async function runTask({ task, model, mode = 'schema', apiKey, fetchFn, limiter, sleep, now }) {
   const counter = { waits: 0 };
@@ -55,8 +55,8 @@ async function runTask({ task, model, mode = 'schema', apiKey, fetchFn, limiter,
       generate: async (messages, info) => {
         await limiter();
         const useSchema = mode === 'schema';
-        const call = providerOf(model) === 'ollama'
-          ? () => O.streamGenerate({ fetchFn, now, model: bareId(model), apiKey: apiKey.ollama, messages, system: info.system, schema: useSchema ? S.BRIEF_SCHEMA : null })
+        const call = providerOf(model) === 'muse'
+          ? () => O.streamGenerate({ fetchFn, now, model: bareId(model), apiKey: apiKey.muse, messages, system: info.system, schema: useSchema ? S.BRIEF_SCHEMA : null })
           : () => G.streamGenerate({ fetchFn, now, model, apiKey: apiKey.gemini, messages, system: info.system, schema: useSchema ? GEMINI_SCHEMA : null });
         return callWithBackoff(call, { sleep, counter });
       }
@@ -112,7 +112,7 @@ function markdown({ results, prices, models, when, paceMs }) {
     '- **Success**: the reply is valid JSON in the schema (after at most one retry) and passes the task\'s automatic content check (`bench/score.js`).',
     '- **Valid JSON, first try / after retry**: the schema check alone, before and after the single retry. "Retries (rescued)": how many replies needed the retry, and how many of those the retry fixed.',
     '- **Latency**: median time to the first streamed token of the first call, and median total time for the task (all calls).',
-    '- **Cost**: tokens times the paid-tier list prices in `bench/prices.json`. The Gemini runs used the free tier, so the money actually paid was $0. Thinking tokens count as output. Ollama Cloud is billed by plan, not by token, so its cost shows as n/a.',
+    '- **Cost**: tokens times the paid-tier list prices in `bench/prices.json`. The Gemini runs used the free tier, so the money actually paid was $0. Thinking tokens count as output. A model with no price in `bench/prices.json` shows n/a.',
     '- Calls were paced at one every ' + paceMs + ' ms to stay under the free-tier rate limit; waiting for a rate limit is not counted in latency.', ''
   ];
   if (failed.length) {
@@ -131,21 +131,13 @@ async function main() {
   const limit = Number(arg('limit', TASKS.length));
   const paceMs = Number(arg('pace', 4500));
   const modes = arg('modes', 'schema,prompt').split(',');
-  const apiKey = { gemini: KEYS.readKey(root), ollama: KEYS.readOllamaKey(root) };
+  const apiKey = { gemini: KEYS.readKey(root), muse: KEYS.readMuseKey(root) };
   const need = new Set(models.map(providerOf));
   if (need.has('gemini') && !apiKey.gemini) { console.error('No Gemini key. Put GEMINI_API_KEY=... in the .env file in the project folder'); process.exit(2); }
-  if (need.has('ollama') && !apiKey.ollama) { console.error('No Ollama key. Put OLLAMA_API_KEY=... in the .env file in the project folder'); process.exit(2); }
-  const available = { gemini: need.has('gemini') ? (await G.listModels({ apiKey: apiKey.gemini })).map((m) => m.id) : [], ollama: need.has('ollama') ? (await O.listModels({ apiKey: apiKey.ollama })).map((m) => m.id) : [] };
-  // The cloud may list a model as "name:cloud"; use whichever form the account has.
-  const resolved = models.map((m) => {
-    const list = available[providerOf(m)], id = bareId(m);
-    if (list.includes(id)) return m;
-    if (list.includes(id + ':cloud')) return (providerOf(m) === 'ollama' ? 'ollama:' : '') + id + ':cloud';
-    return null;
-  });
-  const missing = models.filter((m, i) => !resolved[i]);
+  if (need.has('muse') && !apiKey.muse) { console.error('No Muse key. Put MUSE_API_KEY=... in the .env file in the project folder'); process.exit(2); }
+  const available = { gemini: need.has('gemini') ? (await G.listModels({ apiKey: apiKey.gemini })).map((m) => m.id) : [], muse: need.has('muse') ? (await O.listModels({ apiKey: apiKey.muse })).map((m) => m.id) : [] };
+  const missing = models.filter((m) => !available[providerOf(m)].includes(bareId(m)));
   if (missing.length) { console.error('Not available with your key: ' + missing.join(', ') + '\n' + Object.entries(available).filter(([, l]) => l.length).map(([p, l]) => p + ' can call:\n  ' + l.join('\n  ')).join('\n')); process.exit(3); }
-  models.splice(0, models.length, ...resolved);
   const tasks = TASKS.slice(0, limit);
   console.log('Running ' + tasks.length + ' tasks on ' + models.join(' and ') + ', ' + modes.join(' and ') + ' mode (about ' + Math.ceil(tasks.length * models.length * modes.length * 1.1 * paceMs / 60000) + ' min)');
   const results = await runAll({ tasks, models, modes, apiKey, fetchFn: fetch, paceMs, onResult: (r) => console.log((r.success ? 'ok   ' : 'FAIL ') + r.model + ' [' + r.mode + '] ' + r.task + (r.error ? ' ' + r.error : r.retried ? ' (retried)' : '')) });
