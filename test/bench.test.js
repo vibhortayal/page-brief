@@ -67,7 +67,7 @@ test('a full run: good replies, one retry that rescues, one that does not, one e
     return { ok: true, body: sseBody(plan[id][calls[id] - 1], USAGE) };
   };
   const slept = [];
-  const results = await runAll({ tasks, models: ['m-a'], apiKey: 'k', fetchFn, paceMs: 10, sleep: async (ms) => slept.push(ms), now: () => (clock += 50) });
+  const results = await runAll({ tasks, models: ['m-a'], apiKey: { gemini: 'k', ollama: 'k' }, fetchFn, paceMs: 10, sleep: async (ms) => slept.push(ms), now: () => (clock += 50) });
   assert.deepEqual(results.map((r) => [r.task, r.validFirst, r.validFinal, r.retried, r.success]), [
     ['lens', true, true, false, true], ['review-positive', true, true, false, true], ['review-negative', false, true, true, true], ['mixed-opinion', false, false, true, false]]);
   assert.equal(results[2].attempts.length, 2);
@@ -78,9 +78,10 @@ test('a full run: good replies, one retry that rescues, one that does not, one e
   // cost: tokens x price: (200*1 + 100*2)/1e6 = 0.0004 for a one-call task; two-call tasks double it.
   assert.ok(Math.abs(s.cost100 - ((0.0004 + 0.0004 + 0.0008 + 0.0008) / 4) * 100) < 1e-9);
   const md = markdown({ results, prices: { 'm-a': { input: 1, output: 2 } }, models: ['m-a'], when: '2026-12-12', paceMs: 10 });
-  assert.match(md, /\| `m-a` \| 4 \| 75% \| 50% \| 75% \| 2 \(1\) \|/);
+  assert.match(md, /\| `m-a` · schema-enforced \| 4 \| 75% \| 50% \| 75% \| 2 \(1\) \|/);
   assert.match(md, /Tasks that did not succeed/);
   assert.match(md, /`mixed-opinion`: invalid after retry/);
+  assert.match(md, /schema-enforced/);
 });
 
 test('an HTTP failure is recorded for that task and the run goes on; a daily limit ends that model only', async () => {
@@ -92,7 +93,7 @@ test('an HTTP failure is recorded for that task and the run goes on; a daily lim
     if (n === 2) return { ok: false, status: 400, text: async () => '{"error":{"message":"bad request"}}' };
     return { ok: true, body: sseBody(brief({ tags: ['lens', 'headphone', 'blender'], summary: 'light lens beam headphone sound battery.', tone: 'neutral' }), USAGE) };
   };
-  const results = await runAll({ tasks, models: ['m-a', 'm-b'], apiKey: 'k', fetchFn, paceMs: 0, sleep: async () => {} });
+  const results = await runAll({ tasks, models: ['m-a', 'm-b'], apiKey: { gemini: 'k', ollama: 'k' }, fetchFn, paceMs: 0, sleep: async () => {} });
   assert.equal(results.filter((r) => r.model === 'm-a').length, 3);
   assert.match(results.find((r) => r.error && r.model === 'm-a').error, /bad request/);
   assert.equal(results.filter((r) => r.model === 'm-b').length, 1);
@@ -133,4 +134,48 @@ test('the key is found in the environment, in a .env file, in a .env folder, or 
     assert.equal(fromEnvFile('NOPE=1'), '');
     fs.rmSync(tmp, { recursive: true, force: true });
   } finally { if (saved === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = saved; }
+});
+
+test('prompt-only mode sends no response schema, schema mode does, and the table has a row for each', async () => {
+  const seen = [];
+  const fetchFn = async (url, init) => { const b = JSON.parse(init.body); seen.push(!!b.generationConfig.responseSchema); return { ok: true, body: sseBody(brief({ summary: 'About the lens and light beam.', tags: ['lens'] }), USAGE) }; };
+  const results = await runAll({ tasks: TASKS.slice(0, 1), models: ['m-a'], modes: ['schema', 'prompt'], apiKey: { gemini: 'k', ollama: 'k' }, fetchFn, paceMs: 0, sleep: async () => {} });
+  assert.deepEqual(seen, [true, false]);
+  assert.deepEqual(results.map((r) => r.mode), ['schema', 'prompt']);
+  const sum = R.summarize(results, {});
+  assert.deepEqual(sum.map((s) => s.label), ['`m-a` · schema-enforced', '`m-a` · prompt only']);
+});
+
+test('an ollama: model goes to the Ollama API with the schema as format, the key as a bearer token, and its tokens are counted', async () => {
+  const lines = (obj) => new ReadableStream({ start(c) { c.enqueue(enc.encode(JSON.stringify({ message: { role: 'assistant', content: JSON.stringify(obj) }, done: false }) + '\n' + JSON.stringify({ done: true, prompt_eval_count: 90, eval_count: 40 }) + '\n')); c.close(); } });
+  const seen = [];
+  const fetchFn = async (url, init) => { seen.push({ url, headers: init.headers, body: JSON.parse(init.body) }); return { ok: true, body: lines(brief({ summary: 'About the lens and light beam.', tags: ['lens'] })) }; };
+  const results = await runAll({ tasks: TASKS.slice(0, 1), models: ['ollama:deepseek-x', 'gemini-y'], modes: ['schema', 'prompt'], apiKey: { gemini: 'G', ollama: 'OLLAMA-KEY' }, fetchFn: async (u, i) => (u.startsWith('https://ollama.com') ? fetchFn(u, i) : { ok: true, body: sseBody(brief({ summary: 'About the lens and light beam.', tags: ['lens'] }), USAGE) }), paceMs: 0, sleep: async () => {} });
+  assert.equal(seen.length, 2);
+  assert.equal(seen[0].url, 'https://ollama.com/api/chat');
+  assert.equal(seen[0].headers.authorization, 'Bearer OLLAMA-KEY');
+  assert.equal(seen[0].body.model, 'deepseek-x');
+  assert.equal(seen[0].body.format.type, 'object');
+  assert.equal(seen[1].body.format, undefined);
+  const o = results.find((r) => r.model === 'ollama:deepseek-x' && r.mode === 'schema');
+  assert.deepEqual(o.usage, { input: 90, output: 40, thoughts: 0 });
+  assert.equal(o.success, true);
+  assert.equal(R.summarize(results, {}).length, 4);
+});
+
+test('keys: Ollama and Gemini are read separately, from the environment or .env, and a blank value counts as missing', () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const K = require('../bench/key.js');
+  const saved = { g: process.env.GEMINI_API_KEY, o: process.env.OLLAMA_API_KEY }; delete process.env.GEMINI_API_KEY; delete process.env.OLLAMA_API_KEY;
+  try {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pb-keys-'));
+    const root = path.join(tmp, 'p'), home = path.join(tmp, 'h'); fs.mkdirSync(root); fs.mkdirSync(home);
+    fs.writeFileSync(path.join(root, '.env'), 'GEMINI_API_KEY=g-key\nOLLAMA_API_KEY=\n');
+    assert.equal(K.readKey(root, home), 'g-key');
+    assert.equal(K.readOllamaKey(root, home), '');
+    fs.writeFileSync(path.join(root, '.env'), 'GEMINI_API_KEY=g-key\nOLLAMA_API_KEY=o-key\n');
+    assert.equal(K.readOllamaKey(root, home), 'o-key');
+    assert.equal(K.readKey(root, home), 'g-key');
+    fs.rmSync(tmp, { recursive: true, force: true });
+  } finally { if (saved.g !== undefined) process.env.GEMINI_API_KEY = saved.g; if (saved.o !== undefined) process.env.OLLAMA_API_KEY = saved.o; }
 });

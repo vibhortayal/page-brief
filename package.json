@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "lint": "eslint .",
-    "test": "node --test test/schema.test.js test/gemini.test.js test/brief.test.js test/bench.test.js",
+    "test": "node --test test/schema.test.js test/gemini.test.js test/brief.test.js test/ollama.test.js test/bench.test.js",
     "test:e2e": "playwright test",
     "check": "npm run lint && npm test && npm run test:e2e",
     "models": "node bench/list-models.js",

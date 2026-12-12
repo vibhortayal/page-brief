@@ -1,4 +1,4 @@
 {
-  "_note": "The two models the benchmark runs. Ids must appear in `npm run models` (the list your key can call). Edit this file or pass --models a,b.",
+  "_note": "The models the benchmark runs. A plain name is a Gemini model id; ollama:NAME runs on Ollama (cloud with OLLAMA_API_KEY; needs credits or a plan). Names must appear in `npm run models`. Edit this file or pass --models a,b,c.",
   "models": ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]
 }

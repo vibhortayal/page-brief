@@ -18,15 +18,19 @@ function costOf(result, price) {
   return (u.input * price.input + (u.output + u.thoughts) * price.output) / 1e6;
 }
 
+const modeName = (m) => (m === 'prompt' ? 'prompt only' : 'schema-enforced');
+
 function summarize(results, prices) {
-  const models = [...new Set(results.map((r) => r.model))];
-  return models.map((model) => {
-    const rs = results.filter((r) => r.model === model && !r.error);
-    const errors = results.filter((r) => r.model === model && r.error).length;
+  const groups = [...new Set(results.map((r) => r.model + '|' + (r.mode || 'schema')))];
+  return groups.map((g) => {
+    const [model, mode] = g.split('|');
+    const mine = results.filter((r) => r.model === model && (r.mode || 'schema') === mode);
+    const rs = mine.filter((r) => !r.error);
+    const errors = mine.length - rs.length;
     const costs = rs.map((r) => costOf(r, prices[model]));
     const priced = costs.every((c) => c != null);
     return {
-      model, tasks: rs.length, errors,
+      model, mode, label: '`' + model + '` · ' + modeName(mode), tasks: rs.length, errors,
       success: rs.filter((r) => r.success).length,
       validFirst: rs.filter((r) => r.validFirst).length,
       validFinal: rs.filter((r) => r.validFinal).length,
@@ -44,8 +48,8 @@ function summarize(results, prices) {
 function table(summary) {
   const head = '| Model | Tasks | Success | Valid JSON, first try | Valid JSON, after retry | Retries (rescued) | Median first token | Median total | Tokens in / out (avg) | Cost per 100 tasks, paid-tier prices | Cost paid (free tier) |';
   const sep = '|---|---|---|---|---|---|---|---|---|---|---|';
-  const rows = summary.map((s) => '| `' + s.model + '` | ' + s.tasks + (s.errors ? ' (+' + s.errors + ' failed to run)' : '') + ' | ' + pct(s.success, s.tasks) + ' | ' + pct(s.validFirst, s.tasks) + ' | ' + pct(s.validFinal, s.tasks) + ' | ' + s.retried + ' (' + s.rescued + ') | ' + ms(s.medianTtft) + ' | ' + ms(s.medianTotal) + ' | ' + (s.avgIn == null ? 'n/a' : Math.round(s.avgIn)) + ' / ' + (s.avgOut == null ? 'n/a' : Math.round(s.avgOut)) + ' | ' + usd(s.cost100) + ' | $0 |');
+  const rows = summary.map((s) => '| ' + s.label + ' | ' + s.tasks + (s.errors ? ' (+' + s.errors + ' failed to run)' : '') + ' | ' + pct(s.success, s.tasks) + ' | ' + pct(s.validFirst, s.tasks) + ' | ' + pct(s.validFinal, s.tasks) + ' | ' + s.retried + ' (' + s.rescued + ') | ' + ms(s.medianTtft) + ' | ' + ms(s.medianTotal) + ' | ' + (s.avgIn == null ? 'n/a' : Math.round(s.avgIn)) + ' / ' + (s.avgOut == null ? 'n/a' : Math.round(s.avgOut)) + ' | ' + usd(s.cost100) + ' | $0 |');
   return [head, sep, ...rows].join('\n');
 }
 
-module.exports = { median, mean, costOf, summarize, table };
+module.exports = { median, mean, costOf, summarize, table, modeName };
