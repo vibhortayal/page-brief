@@ -38,7 +38,7 @@ Built for Assignment 2 (LLM calls from a Chrome extension: streaming, structured
 2. `chrome://extensions` → **Developer mode** → **Load unpacked** → pick this folder.
 3. Click the Page Brief button. Paste the key in the side panel, press **Refresh** to load the models your key can call, pick one, and press **Brief this page**. Select some text first to brief only that.
 
-Two **Demo** tick boxes break replies on purpose: the first makes only the first reply invalid (watch the retry fix it), the second makes every reply invalid (watch the hand-off to a person).
+Two **Demo** tick boxes break replies on purpose: the first makes only the first reply invalid (watch the retry fix it), the second makes every reply invalid (watch the hand-off to a person). A third one, **step through**, makes the run wait for a **Next** button at each step, so you can read the trace as it builds.
 
 ## How it works
 

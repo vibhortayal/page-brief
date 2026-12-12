@@ -10,8 +10,8 @@ $('schemaText').textContent = JSON.stringify(S.BRIEF_SCHEMA, null, 2);
 function setStatus(text, isError) { $('status').textContent = text; $('status').className = isError ? 'err' : 'muted'; }
 
 async function settings() {
-  const got = await chrome.storage.local.get(['apiKey', 'model', 'demoBreak', 'demoBreakAll', 'promptOnly']);
-  return { apiKey: got.apiKey || '', model: got.model || '', demoBreak: !!got.demoBreak, demoBreakAll: !!got.demoBreakAll, promptOnly: !!got.promptOnly };
+  const got = await chrome.storage.local.get(['apiKey', 'model', 'demoBreak', 'demoBreakAll', 'stepMode', 'promptOnly']);
+  return { apiKey: got.apiKey || '', model: got.model || '', demoBreak: !!got.demoBreak, demoBreakAll: !!got.demoBreakAll, stepMode: !!got.stepMode, promptOnly: !!got.promptOnly };
 }
 
 function fillModels(models, chosen) {
@@ -71,7 +71,7 @@ async function readPage() {
 
 function reset() {
   ['live', 'result', 'trace', 'handoff'].forEach((id) => { $(id).hidden = true; });
-  $('raw').textContent = ''; $('stats').textContent = ''; $('steps').textContent = '';
+  $('raw').textContent = ''; $('stats').textContent = ''; $('steps').textContent = ''; $('next').hidden = true;
 }
 
 function listInto(ul, items) {
@@ -99,8 +99,18 @@ function addStep(n, title, state, o = {}) {
   return card;
 }
 
-/** The five steps of the loop, shown as they happen. */
-function showStep(e, ctx) {
+/** Step-through mode: show a Next button and wait for it. */
+function waitForNext(label) {
+  return new Promise((resolve) => {
+    const b = $('next');
+    b.textContent = label; b.hidden = false;
+    setStatus('Stepping through: press Next.');
+    b.onclick = () => { b.hidden = true; b.onclick = null; resolve(); };
+  });
+}
+
+/** The five steps of the loop, shown as they happen. In step-through mode the run waits here for the person to press Next. */
+async function showStep(e, ctx) {
   if (e.step === 1) {
     const h = document.createElement('h3'); h.textContent = 'Attempt ' + e.attempt + ' of 2'; $('steps').appendChild(h);
     const sent = ctx.schemaSent(e.attempt);
@@ -109,14 +119,18 @@ function showStep(e, ctx) {
     });
   } else if (e.step === 2) {
     addStep(2, 'Parse the reply as JSON', e.ok ? 'ok' : 'bad', { sub: e.ok ? 'It parses.' : e.error, pre: e.text });
+    if (ctx.stepMode && e.ok) await waitForNext('Next: validate each field');
+    else if (ctx.stepMode) await waitForNext('Next: send the error message back');
   } else if (e.step === 3) {
     const bad = e.fields.filter((f) => !f.ok);
     addStep(3, 'Validate each field', e.valid ? 'ok' : 'bad', {
       sub: e.valid ? 'All ' + e.fields.length + ' fields match the schema.' : bad.length + ' of ' + e.fields.length + ' fields do not match.',
       lines: e.fields.map((f) => ({ text: f.field, ok: f.ok, why: f.errors.map((x) => x.replace(/^\$\.[a-z_]+/, '').trim()).join('; ') }))
     });
+    if (ctx.stepMode && !e.valid && ctx.attempt < 2) await waitForNext('Next: send the error message back');
   } else if (e.step === 4) {
     addStep(4, 'Send the error message back', 'bad', { sub: 'The model gets its own bad reply and this:', pre: e.message });
+    if (ctx.stepMode) await waitForNext('Next: ask again');
   } else if (e.step === 5) {
     addStep(5, 'Still failing after ' + e.attempts + ' tries: hand the case to a person', 'bad', { sub: 'No more retries. The reply is below, to correct by hand.' });
   }
@@ -211,7 +225,7 @@ async function brief() {
           setStatus('The first reply broke the schema. Asking once more with the errors…');
         } else $('liveTitle').textContent = 'Reply, as it arrives';
       },
-      onStep: (e) => showStep(e, { doc, schemaSent: (a) => !breaks(a) && !s.promptOnly }),
+      onStep: (e) => showStep(e, { doc, attempt: e.attempt, stepMode: s.stepMode, schemaSent: (a) => !breaks(a) && !s.promptOnly }),
       generate: (messages, info) => {
         const breakIt = breaks(info.attempt);
         return G.streamGenerate({
@@ -241,6 +255,7 @@ $('reload').addEventListener('click', refreshModels);
 $('model').addEventListener('change', () => chrome.storage.local.set({ model: $('model').value }));
 $('demoBreak').addEventListener('change', () => chrome.storage.local.set({ demoBreak: $('demoBreak').checked }));
 $('demoBreakAll').addEventListener('change', () => chrome.storage.local.set({ demoBreakAll: $('demoBreakAll').checked }));
+$('stepMode').addEventListener('change', () => chrome.storage.local.set({ stepMode: $('stepMode').checked }));
 $('promptOnly').addEventListener('change', () => chrome.storage.local.set({ promptOnly: $('promptOnly').checked }));
 $('brief').addEventListener('click', brief);
 $('fix').addEventListener('input', checkFix);
@@ -251,6 +266,7 @@ $('copyReport').addEventListener('click', copyReport);
   const s = await settings();
   $('demoBreak').checked = s.demoBreak;
   $('demoBreakAll').checked = s.demoBreakAll;
+  $('stepMode').checked = s.stepMode;
   $('promptOnly').checked = s.promptOnly;
   if (s.apiKey) $('key').placeholder = 'Saved. Paste a new one to replace it.';
   fillModels([], s.model);

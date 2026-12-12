@@ -114,3 +114,12 @@ test('fieldReport puts unknown properties under "(other)"', () => {
   const rows = B.fieldReport(['$.mood is not allowed (unknown property)', '$.tags[0] does not match ^[a-z0-9-]{2,24}$ (got "A B")']);
   assert.deepEqual(rows.map((x) => x.field + ':' + x.ok), ['summary:true', 'key_points:true', 'tags:false', 'tone:true', 'reading_minutes:true', '(other):false']);
 });
+
+test('onStep may be async: the loop waits for it before the next step', async () => {
+  const log = [];
+  const s = scripted(JSON.stringify({ ...good, tone: 'happy' }), JSON.stringify(good));
+  const generate = (m, i) => { log.push('generate ' + i.attempt); return s.generate(m, i); };
+  await B.runBrief({ generate, doc, onStep: async (e) => { log.push('step ' + e.step + (e.attempt ? '.' + e.attempt : '')); await new Promise((r) => setTimeout(r, 5)); log.push('done ' + e.step); } });
+  assert.deepEqual(log.filter((x) => /^(generate|step)/.test(x)), ['step 1.1', 'generate 1', 'step 2.1', 'step 3.1', 'step 4.2', 'step 1.2', 'generate 2', 'step 2.2', 'step 3.2']);
+  assert.ok(log.indexOf('done 3') < log.indexOf('step 4.2'), 'step 4 starts only after step 3 has finished');
+});

@@ -16,12 +16,14 @@
   <div class="row"><select id="model" aria-label="Model"></select><button id="reload" type="button" title="Ask Google which models this key can use">Refresh</button></div>
   <label class="check"><input id="demoBreak" type="checkbox"> Demo: make the first reply invalid, to show the retry</label>
   <label class="check"><input id="demoBreakAll" type="checkbox"> Demo: make every reply invalid, to show the hand-off to a person</label>
+  <label class="check"><input id="stepMode" type="checkbox"> Demo: step through the loop (the run waits for Next at each step)</label>
   <label class="check"><input id="promptOnly" type="checkbox"> Prompt only: do not send the schema to the API (real failures happen more often)</label>
 </section>
 
 <details id="schemaDetails"><summary>The schema (5 fields, no others)</summary><pre id="schemaText"></pre></details>
 
 <button id="brief" type="button" class="pri">Brief this page</button>
+<button id="next" type="button" class="next" hidden></button>
 <p id="status" role="status" class="muted"></p>
 
 <section id="live" hidden>

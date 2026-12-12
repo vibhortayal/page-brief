@@ -262,3 +262,26 @@ test('the loop trace shows the five steps, and the schema can be opened', async 
   expect(api.calls[1].body.generationConfig.responseSchema).toBeUndefined();
   expect(api.calls.length).toBe(2);
 });
+
+test('step-through mode: the run waits for Next at each step', async ({ panel, api }) => {
+  api.replies = [{ ...GOOD, tone: 'excited' }, GOOD];
+  await withKey(panel);
+  await panel.locator('#stepMode').check();
+  await panel.locator('#brief').click();
+  const next = panel.locator('#next');
+  await expect(next).toHaveText('Next: validate each field');
+  await expect(panel.locator('#steps .t')).toHaveCount(2); // sent, parsed
+  expect(api.calls.length).toBe(1);
+  await next.click();
+  await expect(next).toHaveText('Next: send the error message back');
+  await expect(panel.locator('#steps .t').nth(2)).toContainText('1 of 5 fields do not match');
+  await next.click();
+  await expect(next).toHaveText('Next: ask again');
+  expect(api.calls.length).toBe(1); // still no second call
+  await next.click();
+  await expect(next).toHaveText('Next: validate each field'); // attempt 2 has been parsed
+  expect(api.calls.length).toBe(2);
+  await next.click();
+  await expect(panel.locator('#badge')).toHaveText('Fixed on the retry');
+  await expect(next).toBeHidden();
+});
