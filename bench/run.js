@@ -116,12 +116,21 @@ function mergeRaw(dir) {
   return { results, models: [...new Set(results.map((r) => r.model))], paceMs, when: when.slice(0, 10) };
 }
 
+/** The main comparison (the models in models.json) and every other model that was run, as two tables. */
+function tables(results, prices, mainModels) {
+  const main = mainModels || JSON.parse(fs.readFileSync(path.join(__dirname, 'models.json'), 'utf8')).models;
+  const sum = R.summarize(results, prices);
+  const mine = sum.filter((s) => main.includes(s.model)), others = sum.filter((s) => !main.includes(s.model));
+  return { main: mine.length ? R.table(mine) : '', other: others.length ? R.table(others) : '' };
+}
+
 function markdown({ results, prices, models, when, paceMs }) {
   const failed = results.filter((r) => r.error || !r.success);
   const lines = [
     '# Results', '',
     'Page Brief benchmark, run on ' + when + '. ' + TASKS.length + ' tasks per row, temperature 0.2. Every reply is validated against the schema; a failed reply gets one retry with the validation error.', '',
-    R.table(R.summarize(results, prices)), '',
+    '## The main comparison', '', tables(results, prices).main, '',
+    ...(tables(results, prices).other ? ['## More models tried', '', tables(results, prices).other, ''] : []),
     '- **Schema-enforced**: the schema is sent to the API (`responseSchema`) and also described in the prompt. **Prompt only**: the schema is only described in the prompt, so the model can break it; this row shows what validating and retrying are worth.',
     '- **Success**: the reply is valid JSON in the schema (after at most one retry) and passes the task\'s automatic content check (`bench/score.js`).',
     '- **Valid JSON, first try / after retry**: the schema check alone, before and after the single retry. "Retries (rescued)": how many replies needed the retry, and how many of those the retry fixed.',
@@ -140,7 +149,7 @@ function markdown({ results, prices, models, when, paceMs }) {
 
 async function main() {
   const root = path.join(__dirname, '..');
-  if (process.argv.includes('--report-only')) { const dir = path.join(__dirname, 'results'); const m = mergeRaw(dir); const prices = JSON.parse(fs.readFileSync(path.join(__dirname, 'prices.json'), 'utf8')); fs.writeFileSync(path.join(dir, 'RESULTS.md'), markdown({ ...m, prices })); console.log(R.table(R.summarize(m.results, prices))); return; }
+  if (process.argv.includes('--report-only')) { const dir = path.join(__dirname, 'results'); const m = mergeRaw(dir); const prices = JSON.parse(fs.readFileSync(path.join(__dirname, 'prices.json'), 'utf8')); fs.writeFileSync(path.join(dir, 'RESULTS.md'), markdown({ ...m, prices })); updateReadme(m.results, prices); console.log(R.table(R.summarize(m.results, prices))); return; }
   const models = arg('models', '') ? arg('models', '').split(',') : JSON.parse(fs.readFileSync(path.join(__dirname, 'models.json'), 'utf8')).models;
   const prices = JSON.parse(fs.readFileSync(path.join(__dirname, 'prices.json'), 'utf8'));
   const limit = Number(arg('limit', TASKS.length));
@@ -171,8 +180,21 @@ async function main() {
   });
   const merged = mergeRaw(dir);
   fs.writeFileSync(path.join(dir, 'RESULTS.md'), markdown({ ...merged, prices }));
+  updateReadme(merged.results, prices);
   console.log('\n' + R.table(R.summarize(merged.results, prices)) + '\n\nWritten to bench/results/RESULTS.md (all runs in bench/results/ merged)');
 }
 
-module.exports = { runAll, runTask, makeLimiter, callWithBackoff, markdown, mergeRaw };
+/** Replace what is between the results markers in README.md with the current tables. */
+function updateReadme(results, prices, file, mainModels) {
+  const f = file || path.join(__dirname, '..', 'README.md');
+  const text = fs.readFileSync(f, 'utf8');
+  const a = text.indexOf('<!-- results:start -->'), b = text.indexOf('<!-- results:end -->');
+  if (a < 0 || b < 0) return false;
+  const t = tables(results, prices, mainModels);
+  const block = '<!-- results:start -->\n' + t.main + '\n' + (t.other ? '\n**More models tried** (same tasks, same settings):\n\n' + t.other + '\n' : '') + '<!-- results:end -->';
+  fs.writeFileSync(f, text.slice(0, a) + block + text.slice(b + '<!-- results:end -->'.length));
+  return true;
+}
+
+module.exports = { runAll, runTask, makeLimiter, callWithBackoff, markdown, mergeRaw, tables, updateReadme };
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });

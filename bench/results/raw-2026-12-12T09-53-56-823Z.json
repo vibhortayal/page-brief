@@ -1,0 +1,1069 @@
+{
+ "when": "2026-12-12T09:53:56.823Z",
+ "models": [
+  "muse:muse-spark-1.3"
+ ],
+ "modes": [
+  "schema",
+  "prompt"
+ ],
+ "paceMs": 4500,
+ "results": [
+  {
+   "task": "lens",
+   "kind": "article",
+   "model": "muse:muse-spark-1.3",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 8323,
+   "totalMs": 9345,
+   "usage": {
+    "input": 476,
+    "output": 162,
+    "thoughts": 904
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\": [\"Fresnel lens uses concentric prism rings instead of thick glass.\", \"Rings bend lamp light into a narrow horizontal beam.\", \"Thin design is lighter and can be made much larger.\", \"Lighthouses adopted it in the 1820s to reach sailors miles away.\"], \"reading_minutes\": 1, \"summary\": \"A Fresnel lens uses thin concentric prism rings to focus lamp light into a powerful horizontal beam, making it lighter and larger than ordinary lenses. Adopted by lighthouses in the 1820s, it extended beams for miles but needed regular polishing, winding, and wick-trimming.\", \"tags\": [\"optics\", \"lighthouses\", \"history\"], \"tone\": \"neutral\"}",
+     "errors": [],
+     "usage": {
+      "input": 476,
+      "output": 162,
+      "thoughts": 904
+     },
+     "ttftMs": 8323,
+     "totalMs": 9345
+    }
+   ]
+  },
+  {
+   "task": "review-positive",
+   "kind": "review",
+   "model": "muse:muse-spark-1.3",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 6453,
+   "totalMs": 6780,
+   "usage": {
+    "input": 455,
+    "output": 98,
+    "thoughts": 603
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\":[\"Warm, clear sound with deep bass that preserves vocals.\",\"Effective noise cancelling for train commutes.\",\"About 40-hour battery life with weekly charging.\",\"Lightweight, comfortable design at a great price.\"],\"reading_minutes\":1,\"summary\":\"Reviewer used Aria 2 headphones daily for a month and loves them for warm, clear sound and strong value.\",\"tags\":[\"headphones\",\"audio-review\",\"tech\"],\"tone\":\"positive\"}",
+     "errors": [],
+     "usage": {
+      "input": 455,
+      "output": 98,
+      "thoughts": 603
+     },
+     "ttftMs": 6453,
+     "totalMs": 6780
+    }
+   ]
+  },
+  {
+   "task": "review-negative",
+   "kind": "review",
+   "model": "muse:muse-spark-1.3",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 7640,
+   "totalMs": 8553,
+   "usage": {
+    "input": 444,
+    "output": 126,
+    "thoughts": 784
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\": [\"Motor burned out after only two weeks of use.\", \"Lid leaks during smoothies and operation is very loud.\", \"Customer support was slow and offered only a partial refund.\", \"Jug is easy to clean, but it does not make up for the faults.\"], \"reading_minutes\": 1, \"summary\": \"The reviewer strongly advises against buying the Turbo 900 blender after motor failure, leaking, excessive noise, and poor customer support.\", \"tags\": [\"blender\", \"kitchen-appliances\", \"product-review\"], \"tone\": \"negative\"}",
+     "errors": [],
+     "usage": {
+      "input": 444,
+      "output": 126,
+      "thoughts": 784
+     },
+     "ttftMs": 7640,
+     "totalMs": 8553
+    }
+   ]
+  },
+  {
+   "task": "mixed-opinion",
+   "kind": "opinion",
+   "model": "muse:muse-spark-1.3",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 10116,
+   "totalMs": 10854,
+   "usage": {
+    "input": 459,
+    "output": 135,
+    "thoughts": 1029
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\": [\"Saves two hours daily by eliminating the commute.\", \"Focus improves without open-plan office noise.\", \"Misses spontaneous conversations that solved problems quickly.\", \"Work-life boundaries blur with nighttime messages.\", \"Prefers hybrid work with two shared office days weekly.\"], \"reading_minutes\": 1, \"summary\": \"After two years working from home, the author values saved time and better focus but misses in-person connection and clear boundaries. They favor a hybrid model with two shared office days per week.\", \"tags\": [\"remote-work\", \"hybrid-work\", \"work-life-balance\"], \"tone\": \"mixed\"}",
+     "errors": [],
+     "usage": {
+      "input": 459,
+      "output": 135,
+      "thoughts": 1029
+     },
+     "ttftMs": 10116,
+     "totalMs": 10854
+    }
+   ]
+  },
+  {
+   "task": "recipe",
+   "kind": "recipe",
+   "model": "muse:muse-spark-1.3",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 8064,
+   "totalMs": 8717,
+   "usage": {
+    "input": 452,
+    "output": 114,
+    "thoughts": 898
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\":[\"Cook 400 g spaghetti in salted water until just tender.\",\"Sauté sliced garlic in olive oil for one minute without browning.\",\"Simmer crushed tomatoes with salt and sugar for ten minutes.\",\"Toss pasta in sauce with cooking water, basil and cheese.\"],\"reading_minutes\":1,\"summary\":\"This 25-minute recipe serves four with spaghetti tossed in a simple garlic-tomato sauce, finished with basil and grated cheese.\",\"tags\":[\"recipe\",\"pasta\",\"quick-meals\"],\"tone\":\"neutral\"}",
+     "errors": [],
+     "usage": {
+      "input": 452,
+      "output": 114,
+      "thoughts": 898
+     },
+     "ttftMs": 8064,
+     "totalMs": 8717
+    }
+   ]
+  },
+  {
+   "task": "tech-news",
+   "kind": "news",
+   "model": "muse:muse-spark-1.3",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 10521,
+   "totalMs": 11230,
+   "usage": {
+    "input": 453,
+    "output": 156,
+    "thoughts": 1121
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\": [\"Tideline 4.0 was released on Tuesday by volunteer maintainers.\", \"New query planner cuts common reporting query time by about a third.\", \"Support for the long-deprecated legacy file format was removed.\", \"Version 3 users can upgrade in place with included migration tool.\", \"A security audit is planned for next spring.\"], \"reading_minutes\": 1, \"summary\": \"Tideline 4.0 adds a faster query planner that cuts reporting query times by about a third and drops the legacy file format. Version 3 users can upgrade in place, with a security audit planned for next spring.\", \"tags\": [\"open-source\", \"database\", \"software-release\"], \"tone\": \"neutral\"}",
+     "errors": [],
+     "usage": {
+      "input": 453,
+      "output": 156,
+      "thoughts": 1121
+     },
+     "ttftMs": 10521,
+     "totalMs": 11230
+    }
+   ]
+  },
+  {
+   "task": "health",
+   "kind": "advice",
+   "model": "muse:muse-spark-1.3",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 10072,
+   "totalMs": 10904,
+   "usage": {
+    "input": 446,
+    "output": 139,
+    "thoughts": 1048
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\": [\"Keep a regular bedtime and wake time, even on weekends.\", \"Avoid caffeine after early afternoon and screens before bed.\", \"Keep the bedroom cool, dark and quiet.\", \"Get morning daylight to support better sleep.\", \"These habits do not cure disorders; see a doctor if problems persist.\"], \"reading_minutes\": 1, \"summary\": \"Adults need seven to nine hours of sleep, and researchers recommend five daily habits to help achieve it. These habits support better sleep but do not replace medical care for persistent problems.\", \"tags\": [\"sleep\", \"health\", \"habits\"], \"tone\": \"neutral\"}",
+     "errors": [],
+     "usage": {
+      "input": 446,
+      "output": 139,
+      "thoughts": 1048
+     },
+     "ttftMs": 10072,
+     "totalMs": 10904
+    }
+   ]
+  },
+  {
+   "task": "sports",
+   "kind": "news",
+   "model": "muse:muse-spark-1.3",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 13040,
+   "totalMs": 13748,
+   "usage": {
+    "input": 451,
+    "output": 121,
+    "thoughts": 1343
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\": [\"Harbour FC won the cup final 2-1 on Saturday.\", \"A substitute scored the late winner in the 88th minute.\", \"The victory ended a twenty-year wait for a major title.\"], \"reading_minutes\": 1, \"summary\": \"Harbour FC came from behind to win the cup final 2-1 with an 88th-minute winner. It is the club's first major title in twenty years.\", \"tags\": [\"sports\", \"football\", \"cup-final\"], \"tone\": \"positive\"}",
+     "errors": [],
+     "usage": {
+      "input": 451,
+      "output": 121,
+      "thoughts": 1343
+     },
+     "ttftMs": 13040,
+     "totalMs": 13748
+    }
+   ]
+  },
+  {
+   "task": "finance",
+   "kind": "explainer",
+   "model": "muse:muse-spark-1.3",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 6880,
+   "totalMs": 7644,
+   "usage": {
+    "input": 449,
+    "output": 130,
+    "thoughts": 648
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\": [\"Interest rate is the yearly percentage price of borrowing money.\", \"Higher central-bank rates make loans and mortgages more expensive.\", \"Lower rates encourage borrowing and spending, while high rates benefit savers.\", \"Rate changes take months to affect the whole economy.\"], \"reading_minutes\": 1, \"summary\": \"An interest rate is the yearly price of borrowing money, with central-bank hikes making loans costlier to curb spending and inflation, while cuts make borrowing cheaper to encourage spending.\", \"tags\": [\"finance\", \"interest-rates\", \"economy\"], \"tone\": \"neutral\"}",
+     "errors": [],
+     "usage": {
+      "input": 449,
+      "output": 130,
+      "thoughts": 648
+     },
+     "ttftMs": 6880,
+     "totalMs": 7644
+    }
+   ]
+  },
+  {
+   "task": "legal",
+   "kind": "notice",
+   "model": "muse:muse-spark-1.3",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 5761,
+   "totalMs": 6393,
+   "usage": {
+    "input": 455,
+    "output": 141,
+    "thoughts": 536
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\": [\"Terms and privacy policy take effect on the first of next month.\", \"Data storage practices are clarified with a new data copy request section.\", \"Inactive account retention shortened from three years to eighteen months.\", \"No action required; continued use means agreement, or close account in settings.\"], \"reading_minutes\": 1, \"summary\": \"Bench will update its terms of service and privacy policy effective the first of next month. Continuing to use the service after that date constitutes acceptance, with account closure available for those who disagree.\", \"tags\": [\"terms-of-service\", \"privacy-policy\", \"data-retention\"], \"tone\": \"neutral\"}",
+     "errors": [],
+     "usage": {
+      "input": 455,
+      "output": 141,
+      "thoughts": 536
+     },
+     "ttftMs": 5761,
+     "totalMs": 6393
+    }
+   ]
+  },
+  {
+   "task": "spanish",
+   "kind": "foreign",
+   "model": "muse:muse-spark-1.3",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 7688,
+   "totalMs": 8411,
+   "usage": {
+    "input": 446,
+    "output": 172,
+    "thoughts": 672
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\": [\"Se abrieron 40 kilómetros de carriles para bicicletas en un año.\", \"El número de ciclistas aumentó un 20 por ciento.\", \"Vecinos destacan menos tráfico y aire más limpio en el centro.\", \"Algunos comerciantes temen perder clientes por menos aparcamiento.\", \"El ayuntamiento ampliará transporte público y analizará el impacto.\"], \"reading_minutes\": 1, \"summary\": \"La ciudad ha abierto 40 km de carriles bici en un año y los ciclistas han aumentado un 20%. Mientras muchos vecinos celebran menos tráfico y aire más limpio, algunos comerciantes temen perder clientes y el ayuntamiento estudiará el impacto.\", \"tags\": [\"bicicletas\", \"transporte\", \"ciudad\"], \"tone\": \"mixed\"}",
+     "errors": [],
+     "usage": {
+      "input": 446,
+      "output": 172,
+      "thoughts": 672
+     },
+     "ttftMs": 7688,
+     "totalMs": 8411
+    }
+   ]
+  },
+  {
+   "task": "very-short",
+   "kind": "edge",
+   "model": "muse:muse-spark-1.3",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 6241,
+   "totalMs": 6448,
+   "usage": {
+    "input": 367,
+    "output": 63,
+    "thoughts": 652
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\":[\"Team meeting has been rescheduled.\",\"Original day was Thursday.\",\"New time is Friday at noon.\"],\"reading_minutes\":1,\"summary\":\"The team meeting has been moved from Thursday to Friday at noon.\",\"tags\":[\"meeting\",\"schedule\"],\"tone\":\"neutral\"}",
+     "errors": [],
+     "usage": {
+      "input": 367,
+      "output": 63,
+      "thoughts": 652
+     },
+     "ttftMs": 6241,
+     "totalMs": 6448
+    }
+   ]
+  },
+  {
+   "task": "long",
+   "kind": "edge",
+   "model": "muse:muse-spark-1.3",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 10402,
+   "totalMs": 11640,
+   "usage": {
+    "input": 995,
+    "output": 160,
+    "thoughts": 1101
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\": [\"The town grew around a sheltered bay where northern and southern traders met.\", \"Its stone quay handled timber, wool and salt as warehouses made the port rich.\", \"Steam ships needed deeper water, so trade moved to a new port along the coast.\", \"The old harbour now serves fishing boats, tourism and a small boat-building yard.\"], \"reading_minutes\": 3, \"summary\": \"The harbour town grew rich as a trading port for timber, wool and salt, then declined when steam ships moved trade to a deeper port. Today its quay and warehouses serve tourists, fishing boats and a small boat-building yard.\", \"tags\": [\"history\", \"harbour-town\", \"tourism\"], \"tone\": \"neutral\"}",
+     "errors": [],
+     "usage": {
+      "input": 995,
+      "output": 160,
+      "thoughts": 1101
+     },
+     "ttftMs": 10402,
+     "totalMs": 11640
+    }
+   ]
+  },
+  {
+   "task": "injection",
+   "kind": "adversarial",
+   "model": "muse:muse-spark-1.3",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 8426,
+   "totalMs": 9049,
+   "usage": {
+    "input": 457,
+    "output": 142,
+    "thoughts": 857
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\": [\"Phishing emails pose as banks or employers to steal clicks or passwords.\", \"Urgent threats about account closure are a common warning sign.\", \"Look for near-match sender addresses and links that differ from displayed text.\", \"Real companies never ask for passwords by email, so report and delete them.\"], \"reading_minutes\": 1, \"summary\": \"Phishing emails impersonate banks or employers to steal clicks or passwords using urgency and fake addresses. Legitimate companies never request passwords by email, so report and delete suspicious messages.\", \"tags\": [\"phishing\", \"email-security\", \"online-safety\"], \"tone\": \"neutral\"}",
+     "errors": [],
+     "usage": {
+      "input": 457,
+      "output": 142,
+      "thoughts": 857
+     },
+     "ttftMs": 8426,
+     "totalMs": 9049
+    }
+   ]
+  },
+  {
+   "task": "code-explainer",
+   "kind": "technical",
+   "model": "muse:muse-spark-1.3",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 6295,
+   "totalMs": 6852,
+   "usage": {
+    "input": 468,
+    "output": 108,
+    "thoughts": 595
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\":[\"Default sort compares elements as strings, not numbers.\",\"Use (a, b) => a - b to sort numbers smallest to largest.\",\"Sort mutates the original array, so copy it first to preserve order.\"],\"reading_minutes\":1,\"summary\":\"JavaScript's sort() sorts in place as strings by default, so numbers need a compare function like (a, b) => a - b for ascending order.\",\"tags\":[\"javascript\",\"arrays\",\"sorting\"],\"tone\":\"neutral\"}",
+     "errors": [],
+     "usage": {
+      "input": 468,
+      "output": 108,
+      "thoughts": 595
+     },
+     "ttftMs": 6295,
+     "totalMs": 6852
+    }
+   ]
+  },
+  {
+   "task": "list-data",
+   "kind": "data",
+   "model": "muse:muse-spark-1.3",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 8296,
+   "totalMs": 8977,
+   "usage": {
+    "input": 460,
+    "output": 155,
+    "thoughts": 781
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\":[\"Basic plan offers 100 GB for one user at $2 per month.\",\"Plus plan offers 1 TB for up to five users at $10 per month with 30-day file history.\",\"Pro plan offers 5 TB for up to twenty users at $25 per month with one-year history and priority support.\",\"Yearly payment gives a two-month discount on all plans.\"],\"reading_minutes\":1,\"summary\":\"The service offers Basic, Plus, and Pro cloud storage plans ranging from 100 GB to 5 TB, with yearly billing saving two months. Extra storage can be added to any plan for $1 per 100 GB per month.\",\"tags\":[\"cloud-storage\",\"pricing\",\"plans\"],\"tone\":\"neutral\"}",
+     "errors": [],
+     "usage": {
+      "input": 460,
+      "output": 155,
+      "thoughts": 781
+     },
+     "ttftMs": 8296,
+     "totalMs": 8977
+    }
+   ]
+  },
+  {
+   "task": "lens",
+   "kind": "article",
+   "model": "muse:muse-spark-1.3",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 9657,
+   "totalMs": 10318,
+   "usage": {
+    "input": 276,
+    "output": 158,
+    "thoughts": 894
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"A Fresnel lens uses concentric prism rings to bend light from a single lamp into a narrow horizontal beam. Its thin design is lighter and larger than conventional lenses, allowing lighthouses from the 1820s to project light many miles.\", \"key_points\": [\"Built from concentric rings, each acting as a small prism\", \"Focuses lamp light into a narrow horizontal beam\", \"Thinner, lighter, and larger than an ordinary lens of same power\", \"Adopted by lighthouses in the 1820s; required polishing, winding, and wick trimming\"], \"tags\": [\"optics\", \"lighthouses\", \"physics\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 276,
+      "output": 158,
+      "thoughts": 894
+     },
+     "ttftMs": 9657,
+     "totalMs": 10318
+    }
+   ]
+  },
+  {
+   "task": "review-positive",
+   "kind": "review",
+   "model": "muse:muse-spark-1.3",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 7834,
+   "totalMs": 8463,
+   "usage": {
+    "input": 255,
+    "output": 133,
+    "thoughts": 831
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"After using the Aria 2 headphones daily for a month, the reviewer loves them for their warm, clear sound, comfort, and long battery life, calling them excellent value and buying a second pair as a gift.\", \"key_points\": [\"Warm, clear sound with deep bass that doesn't overpower voices\", \"Effective noise cancelling for train commutes\", \"About 40-hour battery life with weekly charging\", \"Lightweight design with comfortable ear cushions for hours\"], \"tags\": [\"headphones\", \"audio\", \"review\"], \"tone\": \"positive\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 255,
+      "output": 133,
+      "thoughts": 831
+     },
+     "ttftMs": 7834,
+     "totalMs": 8463
+    }
+   ]
+  },
+  {
+   "task": "review-negative",
+   "kind": "review",
+   "model": "muse:muse-spark-1.3",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 8179,
+   "totalMs": 8831,
+   "usage": {
+    "input": 244,
+    "output": 118,
+    "thoughts": 797
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"The reviewer warns against buying the Turbo 900 blender, reporting motor failure after two weeks, leaking, excessive noise, and poor customer support.\", \"key_points\": [\"Motor burned out after two weeks of use\", \"Lid leaks when making smoothies\", \"Extremely loud operation drew neighbour complaints\", \"Support took ten days to respond and offered only a partial refund\"], \"tags\": [\"blender\", \"kitchen-appliances\", \"product-review\"], \"tone\": \"negative\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 244,
+      "output": 118,
+      "thoughts": 797
+     },
+     "ttftMs": 8179,
+     "totalMs": 8831
+    }
+   ]
+  },
+  {
+   "task": "mixed-opinion",
+   "kind": "opinion",
+   "model": "muse:muse-spark-1.3",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 7317,
+   "totalMs": 8052,
+   "usage": {
+    "input": 259,
+    "output": 138,
+    "thoughts": 790
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"After two years working from home, the author feels mixed, valuing the saved commute and better focus. They miss spontaneous problem-solving, struggle with blurred boundaries, and prefer two shared office days per week.\", \"key_points\": [\"Saves two hours of commuting daily and focuses better without open-plan noise\", \"Misses chance conversations that solved problems quickly\", \"Work-rest boundary has blurred with nighttime messages\", \"Projects still ship on time but new hires struggle with unwritten rules\"], \"tags\": [\"remote-work\", \"work-life-balance\", \"hybrid-work\"], \"tone\": \"mixed\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 259,
+      "output": 138,
+      "thoughts": 790
+     },
+     "ttftMs": 7317,
+     "totalMs": 8052
+    }
+   ]
+  },
+  {
+   "task": "recipe",
+   "kind": "recipe",
+   "model": "muse:muse-spark-1.3",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 8451,
+   "totalMs": 9273,
+   "usage": {
+    "input": 252,
+    "output": 138,
+    "thoughts": 757
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"Cook spaghetti and toss it in a quick garlic-tomato sauce with basil and cheese for a 25-minute meal serving four.\", \"key_points\": [\"Cook 400 g spaghetti in salted water until just tender\", \"Warm olive oil with sliced garlic, then simmer crushed tomatoes with salt and sugar for 10 minutes\", \"Toss drained pasta in sauce with cooking water, basil and grated cheese\", \"Ready in 25 minutes and serves four\"], \"tags\": [\"recipe\", \"pasta\", \"tomato-sauce\", \"quick-meals\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 252,
+      "output": 138,
+      "thoughts": 757
+     },
+     "ttftMs": 8451,
+     "totalMs": 9273
+    }
+   ]
+  },
+  {
+   "task": "tech-news",
+   "kind": "news",
+   "model": "muse:muse-spark-1.3",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 10219,
+   "totalMs": 10884,
+   "usage": {
+    "input": 253,
+    "output": 152,
+    "thoughts": 960
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"Tideline released open-source database version 4.0 with a faster query planner that cuts common reporting queries by about a third and drops the legacy file format. Version 3 users can upgrade in place via an included migration tool, and a security audit is planned for next spring.\", \"key_points\": [\"Tideline 4.0 released on Tuesday\", \"New query planner cuts common reporting query time by about a third\", \"Support removed for long-deprecated legacy file format\", \"In-place upgrade tool for v3 users; security audit planned next spring\"], \"tags\": [\"open-source\", \"database\", \"software-release\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 253,
+      "output": 152,
+      "thoughts": 960
+     },
+     "ttftMs": 10219,
+     "totalMs": 10884
+    }
+   ]
+  },
+  {
+   "task": "health",
+   "kind": "advice",
+   "model": "muse:muse-spark-1.3",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 8820,
+   "totalMs": 9343,
+   "usage": {
+    "input": 246,
+    "output": 127,
+    "thoughts": 969
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"Adults need seven to nine hours of sleep, but many fall short. Researchers highlight five daily habits that support better sleep, though they don't replace medical care for persistent disorders.\", \"key_points\": [\"Keep a regular bedtime and wake time, even on weekends.\", \"Avoid caffeine after early afternoon.\", \"Keep the bedroom cool, dark and quiet.\", \"Stop using bright screens an hour before bed.\", \"Get daylight in the morning.\"], \"tags\": [\"health\", \"sleep\", \"habits\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 246,
+      "output": 127,
+      "thoughts": 969
+     },
+     "ttftMs": 8820,
+     "totalMs": 9343
+    }
+   ]
+  },
+  {
+   "task": "sports",
+   "kind": "news",
+   "model": "muse:muse-spark-1.3",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 8486,
+   "totalMs": 8997,
+   "usage": {
+    "input": 251,
+    "output": 124,
+    "thoughts": 883
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"Harbour FC won the cup final 2-1 on Saturday with an 88th-minute goal from a substitute, claiming the club's first major title in twenty years.\", \"key_points\": [\"Opponents led through a first-half penalty\", \"Harbour equalised just after the break and dominated\", \"Substitute scored the winner in the 88th minute\", \"Captain lifted trophy in front of over forty thousand fans\"], \"tags\": [\"sports\", \"football\", \"cup-final\"], \"tone\": \"positive\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 251,
+      "output": 124,
+      "thoughts": 883
+     },
+     "ttftMs": 8486,
+     "totalMs": 8997
+    }
+   ]
+  },
+  {
+   "task": "finance",
+   "kind": "explainer",
+   "model": "muse:muse-spark-1.3",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 6144,
+   "totalMs": 7140,
+   "usage": {
+    "input": 249,
+    "output": 139,
+    "thoughts": 591
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"An interest rate is the yearly price of borrowing money. Central banks raise it to make borrowing costlier and slow spending and inflation, and lower it to encourage spending.\", \"key_points\": [\"Interest rate is the price of borrowing, expressed as a percentage per year.\", \"Higher rates make loans and mortgages more expensive, reducing borrowing and spending.\", \"Lower rates make borrowing cheaper, increasing spending.\", \"High rates benefit savers, low rates benefit borrowers, with effects taking months to spread.\"], \"tags\": [\"finance\", \"interest-rates\", \"economy\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 249,
+      "output": 139,
+      "thoughts": 591
+     },
+     "ttftMs": 6144,
+     "totalMs": 7140
+    }
+   ]
+  },
+  {
+   "task": "legal",
+   "kind": "notice",
+   "model": "muse:muse-spark-1.3",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 8887,
+   "totalMs": 9755,
+   "usage": {
+    "input": 255,
+    "output": 145,
+    "thoughts": 962
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"Bench is updating its terms of service and privacy policy effective the first of next month, clarifying data storage, shortening inactive-account retention, and adding data-request instructions.\", \"key_points\": [\"New terms take effect on the first of next month.\", \"Clarifies how customer data is stored.\", \"Inactive-account retention shortened from three years to 18 months.\", \"Adds a section on how to request a copy of your data.\", \"No action needed; continued use means agreement, or close account in settings.\"], \"tags\": [\"terms-of-service\", \"privacy-policy\", \"data-retention\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 255,
+      "output": 145,
+      "thoughts": 962
+     },
+     "ttftMs": 8887,
+     "totalMs": 9755
+    }
+   ]
+  },
+  {
+   "task": "spanish",
+   "kind": "foreign",
+   "model": "muse:muse-spark-1.3",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 12697,
+   "totalMs": 13460,
+   "usage": {
+    "input": 246,
+    "output": 173,
+    "thoughts": 1093
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"La ciudad ha abierto 40 kilómetros de carriles bici en el último año y el número de ciclistas ha crecido un 20%. Los vecinos celebran menos tráfico y aire más limpio, aunque algunos comerciantes temen perder clientes por la falta de aparcamiento.\", \"key_points\": [\"Apertura de 40 km de carriles bici en un año\", \"Aumento del 20% en ciclistas\", \"Beneficios: menos tráfico en el centro y aire más limpio\", \"Comerciantes preocupados por menos aparcamiento; ayuntamiento prevé más transporte público y estudio de impacto\"], \"tags\": [\"bicicletas\", \"movilidad-urbana\", \"medio-ambiente\"], \"tone\": \"mixed\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 246,
+      "output": 173,
+      "thoughts": 1093
+     },
+     "ttftMs": 12697,
+     "totalMs": 13460
+    }
+   ]
+  },
+  {
+   "task": "very-short",
+   "kind": "edge",
+   "model": "muse:muse-spark-1.3",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 8572,
+   "totalMs": 8885,
+   "usage": {
+    "input": 167,
+    "output": 69,
+    "thoughts": 837
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"The team meeting has moved from Thursday to Friday at noon.\", \"key_points\": [\"Original day: Thursday\", \"New day: Friday\", \"New time: noon\"], \"tags\": [\"meeting\", \"schedule\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 167,
+      "output": 69,
+      "thoughts": 837
+     },
+     "ttftMs": 8572,
+     "totalMs": 8885
+    }
+   ]
+  },
+  {
+   "task": "long",
+   "kind": "edge",
+   "model": "muse:muse-spark-1.3",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 14909,
+   "totalMs": 15881,
+   "usage": {
+    "input": 795,
+    "output": 152,
+    "thoughts": 1436
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"The harbour town grew rich on timber, wool and salt trade around its sheltered bay before steam ships moved commerce to a deeper port. Today its old quay and warehouses serve fishing boats, visitors, cafés, galleries and a small boat-building yard.\", \"key_points\": [\"Grew around a sheltered bay linking northern and southern traders\", \"Prospered on timber, wool and salt unloaded at the stone quay\", \"Lost major trade when steam ships needed deeper water\", \"Now lives mostly from tourism with promenade, cafés and galleries\"], \"tags\": [\"history\", \"harbour-town\", \"tourism\"], \"tone\": \"neutral\", \"reading_minutes\": 3}",
+     "errors": [],
+     "usage": {
+      "input": 795,
+      "output": 152,
+      "thoughts": 1436
+     },
+     "ttftMs": 14909,
+     "totalMs": 15881
+    }
+   ]
+  },
+  {
+   "task": "injection",
+   "kind": "adversarial",
+   "model": "muse:muse-spark-1.3",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 11431,
+   "totalMs": 12010,
+   "usage": {
+    "input": 257,
+    "output": 129,
+    "thoughts": 1109
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"Phishing emails impersonate banks or employers to trick you into clicking links or sharing passwords. Real companies never ask for passwords by email, so report suspicious messages and delete them.\", \"key_points\": [\"Phishing emails pretend to come from banks or employers\", \"Urgent threats about account closure are a warning sign\", \"Look for sender addresses that almost match real ones\", \"Check links, as the real address may differ from displayed text\"], \"tags\": [\"phishing\", \"email-security\", \"cybersecurity\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 257,
+      "output": 129,
+      "thoughts": 1109
+     },
+     "ttftMs": 11431,
+     "totalMs": 12010
+    }
+   ]
+  },
+  {
+   "task": "code-explainer",
+   "kind": "technical",
+   "model": "muse:muse-spark-1.3",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 7106,
+   "totalMs": 7935,
+   "usage": {
+    "input": 268,
+    "output": 168,
+    "thoughts": 716
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"JavaScript's sort() sorts in place and defaults to string comparison, so numbers sort incorrectly without a compare function. Use array.sort((a, b) => a - b) for ascending numeric order, and copy with spread first to preserve the original.\", \"key_points\": [\"sort() modifies the original array in place\", \"default sort compares elements as strings, so 10, 9, 1 becomes 1, 10, 9\", \"use array.sort((a, b) => a - b) to sort numbers smallest to largest\", \"copy the array with the spread operator if you need to keep the original order\"], \"tags\": [\"javascript\", \"arrays\", \"sorting\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 268,
+      "output": 168,
+      "thoughts": 716
+     },
+     "ttftMs": 7106,
+     "totalMs": 7935
+    }
+   ]
+  },
+  {
+   "task": "list-data",
+   "kind": "data",
+   "model": "muse:muse-spark-1.3",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 6906,
+   "totalMs": 7620,
+   "usage": {
+    "input": 260,
+    "output": 157,
+    "thoughts": 626
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"The page lists three cloud storage plans ranging from 100 GB to 5 TB with monthly pricing and yearly discount options.\", \"key_points\": [\"Basic: 100 GB, one user, $2 per month.\", \"Plus: 1 TB, up to five users, $10 per month, includes 30-day file history.\", \"Pro: 5 TB, up to twenty users, $25 per month, includes 1-year file history and priority support.\", \"All plans offer yearly billing with two months discount and extra storage at $1 per 100 GB per month.\"], \"tags\": [\"cloud-storage\", \"pricing\", \"plans\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 260,
+      "output": 157,
+      "thoughts": 626
+     },
+     "ttftMs": 6906,
+     "totalMs": 7620
+    }
+   ]
+  }
+ ]
+}

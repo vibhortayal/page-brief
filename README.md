@@ -30,26 +30,39 @@ The validator is written by hand on purpose: the usual one (Ajv) builds code wit
 
 ## Results
 
-Two models, 16 tasks each, run on 2026-12-12 (`bench/results/RESULTS.md` and the raw replies are in `bench/results/`):
+16 short texts, each run in two modes, on 2026-12-12 (`bench/results/RESULTS.md` has the same tables; the raw replies are in `bench/results/`). **The main comparison is Gemini against Spark:**
 
 - `gemini-3.1-flash-lite`: Google's free tier.
-- `muse-ember-1.0`: Meta's cheapest Muse model, paid per token.
+- `muse:muse-spark-1.3`: Meta's Muse Spark, paid per token.
 
+<!-- results:start -->
 | Model | Tasks | Success | Valid JSON, first try | Valid JSON, after retry | Retries (rescued) | Median first token | Median total | Tokens in / out (avg) | Cost per 100 tasks, at list prices | Really paid for this row |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `gemini-3.1-flash-lite` · schema-enforced | 16 | 100% | 100% | 100% | 0 (0) | 646 ms | 1322 ms | 282 / 139 | $0.028 | $0 (free tier) |
 | `gemini-3.1-flash-lite` · prompt only | 16 | 100% | 93.8% | 100% | 1 (1) | 578 ms | 1601 ms | 299 / 167 | $0.033 | $0 (free tier) |
+| `muse:muse-spark-1.3` · schema-enforced | 16 | 100% | 100% | 100% | 0 (0) | 8180 ms | 8847 ms | 483 / 981 | $0.477 | $0.076 |
+| `muse:muse-spark-1.3` · prompt only | 16 | 100% | 100% | 100% | 0 (0) | 8529 ms | 9135 ms | 283 / 1029 | $0.473 | $0.076 |
+
+**More models tried** (same tasks, same settings):
+
+| Model | Tasks | Success | Valid JSON, first try | Valid JSON, after retry | Retries (rescued) | Median first token | Median total | Tokens in / out (avg) | Cost per 100 tasks, at list prices | Really paid for this row |
+|---|---|---|---|---|---|---|---|---|---|---|
 | `muse:muse-ember-1.0` · schema-enforced | 16 | 100% | 100% | 100% | 0 (0) | 1663 ms | 1892 ms | 483 / 1016 | $0.056 | $0.0089 |
 | `muse:muse-ember-1.0` · prompt only | 16 | 100% | 100% | 100% | 0 (0) | 1154 ms | 1246 ms | 283 / 961 | $0.051 | $0.0081 |
+| `muse:muse-ember-1.1` · schema-enforced | 16 | 100% | 100% | 100% | 0 (0) | 5276 ms | 5846 ms | 488 / 1104 | n/a | n/a |
+| `muse:muse-ember-1.1` · prompt only | 16 | 100% | 100% | 100% | 0 (0) | 3745 ms | 4304 ms | 283 / 1057 | n/a | n/a |
+<!-- results:end -->
 
-**Schema-enforced**: the schema is sent to the API and described in the prompt. **Prompt only**: described in the prompt, not enforced, so the model can break it. **Success** = a valid reply that also passes the task's own content check. Latency is the median time to the first streamed token and to the end. "Cost at list prices" is tokens times the price in `bench/prices.json` (the Muse prices come from third-party price sites, not Meta's own rate card); the last column is what was really paid.
+**Schema-enforced**: the schema is sent to the API and described in the prompt. **Prompt only**: described in the prompt, not enforced, so the model can break it. **Success** = a valid reply that also passes the task's own content check. Latency is the median time to the first streamed token and to the end. "Cost at list prices" is tokens times the price in `bench/prices.json` (the Muse prices come from third-party price sites, not from Meta's own rate card; `muse-ember-1.1` has no price, so it shows n/a); the last column is what was really paid.
 
 What the numbers say:
 
-- **Both models did every task** (100% success), so with 16 tasks this baseline does not separate them on quality.
-- **The API-side schema works, but validation still earns its place.** With the schema enforced, neither model ever broke it. Without it, Gemini broke the schema once in 16 tasks (93.8% valid on the first try), and the single retry with the error message fixed it (100% after the retry).
-- **Gemini 3.1 Flash-Lite is faster**: about 0.6 s to the first token against 1.2 to 1.7 s for Muse Ember.
-- **Muse Ember thinks a lot**: about 1,000 output tokens per task, of which roughly 860 are thinking tokens and only about 150 are the reply (Gemini 3.1 Flash-Lite sends no thinking tokens here). That is why Muse costs about twice as much per 100 tasks at list prices even though its per-token price is lower. The whole Muse benchmark (32 task runs) cost about 1.7 cents.
+- **Every model did every task** (100% success, all four model and mode combinations), so with 16 tasks this baseline does not separate them on quality.
+- **The API-side schema works, but validation still earns its place.** With the schema enforced, no model ever broke it. Without it, Gemini broke the schema once in 16 tasks (93.8% valid on the first try), and the single retry with the error message fixed it (100% after the retry). The Muse models did not break it in either mode.
+- **Gemini is much faster**: about 0.6 s to the first token and 1.3 to 1.6 s in total, against about 8 s to the first token and 9 s in total for Spark, roughly 13 to 15 times slower to start.
+- **Spark is much more expensive**: about $0.48 per 100 tasks at list prices against $0.03 for Gemini, which is about 17 times more (and Gemini was free here). The 32 Spark task runs cost about 15 cents; all the Muse runs together cost about 19 cents (the Ember 1.1 share is an estimate at Ember 1.0's price, since it has no price).
+- **No Muse model was faster than Gemini.** The fastest was `muse-ember-1.0` (1.2 to 1.7 s to the first token); the newer `muse-ember-1.1` was slower than 1.0 (3.7 to 5.3 s).
+- **The Muse models think a lot**: about 1,000 output tokens per task, of which 84 to 87% are thinking tokens; the visible reply is only about 140 to 165 tokens. Gemini 3.1 Flash-Lite sends no thinking tokens here. That is where Muse's time and money go.
 - Caveats: one run, 16 short texts, temperature 0.2. Rankings could change on longer or messier pages, and models change over time.
 
 ### Run the benchmark yourself

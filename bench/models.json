@@ -1,4 +1,4 @@
 {
-  "_note": "The models the benchmark runs. A plain name is a Gemini model id; muse:NAME runs on Meta's Muse API (needs MUSE_API_KEY). Names must appear in `npm run models`. Edit this file or pass --models a,b,c.",
-  "models": ["gemini-3.1-flash-lite", "muse:muse-ember-1.0"]
+  "_note": "The main comparison: one Gemini model and one Muse model. A plain name is a Gemini model id; muse:NAME runs on Meta's Muse API (needs MUSE_API_KEY). Other models can be run with --models a,b and show up under 'More models tried' in the report. Names must appear in `npm run models`.",
+  "models": ["gemini-3.1-flash-lite", "muse:muse-spark-1.3"]
 }

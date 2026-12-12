@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { runAll, makeLimiter, callWithBackoff, markdown, mergeRaw } = require('../bench/run.js');
+const { runAll, makeLimiter, callWithBackoff, markdown, mergeRaw, tables, updateReadme } = require('../bench/run.js');
 const { TASKS } = require('../bench/tasks.js');
 const { score } = require('../bench/score.js');
 const R = require('../bench/report.js');
@@ -202,4 +202,22 @@ test('the report merges several runs, the newest result wins, and "really paid" 
   assert.match(R.table(sum), /\$0 \(free tier\)/);
   assert.match(R.table(sum), /\| \$0\.0040 \|/);
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('the main table holds the main models, "more models" the rest, and the README is rewritten only between its markers', () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const rec = (model, task) => ({ task, model, mode: 'schema', ok: true, validFirst: true, validFinal: true, retried: false, success: true, ttftMs: 100, totalMs: 200, usage: { input: 10, output: 5, thoughts: 0 } });
+  const results = [rec('a', 't1'), rec('b', 't1'), rec('c', 't1')];
+  const t = tables(results, {}, ['a', 'b']);
+  assert.match(t.main, /`a`/); assert.match(t.main, /`b`/); assert.doesNotMatch(t.main, /`c`/);
+  assert.match(t.other, /`c`/);
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'pb-readme-')), 'README.md');
+  fs.writeFileSync(f, 'before\n<!-- results:start -->\nold table\n<!-- results:end -->\nafter\n');
+  assert.equal(updateReadme(results, {}, f, ['a', 'b']), true);
+  const out = fs.readFileSync(f, 'utf8');
+  assert.ok(out.startsWith('before\n<!-- results:start -->\n') && out.endsWith('<!-- results:end -->\nafter\n'));
+  assert.doesNotMatch(out, /old table/); assert.match(out, /More models tried/); assert.match(out, /`c`/);
+  fs.writeFileSync(f, 'no markers here');
+  assert.equal(updateReadme(results, {}, f, ['a']), false);
+  assert.equal(fs.readFileSync(f, 'utf8'), 'no markers here');
 });
