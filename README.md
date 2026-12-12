@@ -1,5 +1,7 @@
 # Page Brief
 
+**Demo video:** [https://youtu.be/W5kU9zcLPzc](https://youtu.be/W5kU9zcLPzc)
+
 Built for Assignment 2: LLM calls from a Chrome extension with streaming, structured output, validation and retry, and a baseline comparison of two models. The extension itself uses only the Gemini **free tier**; the benchmark compares one Gemini model with one Muse model.
 
 A Chrome extension that gives you a short, structured brief of the page you are reading. The reply **streams in** as Gemini writes it, must **match a JSON schema**, and is **checked every time**: if it does not match, the extension asks once more, showing the model its own validation errors.
