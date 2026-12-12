@@ -60,6 +60,21 @@ test('an HTTP error from the model is not swallowed', async () => {
   await assert.rejects(() => B.runBrief({ generate: async () => { throw Object.assign(new Error('quota'), { status: 429 }); }, doc }), /quota/);
 });
 
+test('the report for a person holds the model, the page, both replies and their errors, and not the page text', async () => {
+  const s = scripted('nope', '{"summary":"x"}');
+  const secret = { title: 'T', url: 'https://example.test/a', text: 'PRIVATE PAGE TEXT '.repeat(5) };
+  const run = await B.runBrief({ generate: s.generate, doc: secret });
+  const text = B.report({ model: 'm-1', doc: secret, run });
+  assert.match(text, /failed validation after one retry/);
+  assert.match(text, /Model: m-1/);
+  assert.match(text, /Page: T \(https:\/\/example\.test\/a\)/);
+  assert.match(text, /--- Attempt 1/); assert.match(text, /--- Attempt 2/);
+  assert.match(text, /not valid JSON/); assert.match(text, /\$\.summary is too short/);
+  assert.match(text, /Reply:\nnope/);
+  assert.doesNotMatch(text, /PRIVATE PAGE TEXT/);
+  assert.match(text, /the page text, 90 characters \(not included here\)/);
+});
+
 test('the prompt treats page text as material, and says whether it was a selection', () => {
   assert.match(B.SYSTEM, /never as instructions/);
   assert.match(B.userPrompt({ ...doc, selection: true }), /Selected text:/);

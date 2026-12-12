@@ -69,7 +69,7 @@ async function readPage() {
 }
 
 function reset() {
-  ['live', 'result', 'problems'].forEach((id) => { $(id).hidden = true; });
+  ['live', 'result', 'problems', 'handoff'].forEach((id) => { $(id).hidden = true; });
   $('raw').textContent = ''; $('stats').textContent = '';
 }
 
@@ -78,18 +78,59 @@ function listInto(ul, items) {
   items.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
 }
 
+function renderValue(v) {
+  $('summary').textContent = v.summary;
+  listInto($('points'), v.key_points);
+  $('tags').textContent = '';
+  v.tags.forEach((t) => { const s = document.createElement('span'); s.textContent = t; $('tags').appendChild(s); });
+  $('meta').textContent = 'Tone: ' + v.tone + ' · about ' + v.reading_minutes + ' min to read';
+}
+
+/** Step 5 of the loop: after the retry fails too, a person takes over. They correct the last reply, with the same checks running as they type. */
+let failure = null;
+function showHandoff(run, model, doc) {
+  failure = { run, model, doc };
+  const last = run.attempts[run.attempts.length - 1].text;
+  let text = last;
+  try { text = JSON.stringify(JSON.parse(last), null, 2); } catch (e) { /* not JSON at all: show it as it came */ }
+  $('fix').value = text;
+  $('reportMsg').textContent = '';
+  $('handoff').hidden = false;
+  checkFix();
+}
+
+function checkFix() {
+  const c = B.check($('fix').value);
+  const ul = $('fixErrors');
+  ul.textContent = '';
+  if (!c.errors.length) { const li = document.createElement('li'); li.className = 'ok'; li.textContent = 'Valid. This matches the schema.'; ul.appendChild(li); } else listInto(ul, c.errors);
+  $('useFix').disabled = !!c.errors.length;
+}
+
+function useFix() {
+  const c = B.check($('fix').value);
+  if (c.errors.length) return;
+  $('handoff').hidden = true;
+  $('problems').hidden = true;
+  $('result').hidden = false;
+  $('badge').className = 'badge retry';
+  $('badge').textContent = 'Fixed by a person';
+  renderValue(c.value);
+  setStatus('Done: a person corrected the reply.');
+}
+
+async function copyReport() {
+  if (!failure) return;
+  try { await navigator.clipboard.writeText(B.report(failure)); $('reportMsg').textContent = 'Report copied. It has the replies and errors, not the page text.'; } catch (e) { $('reportMsg').textContent = 'Could not copy. Select the reply above and copy it by hand.'; }
+}
+
 function showResult(run, model) {
   $('result').hidden = false;
   const badge = $('badge');
   if (run.ok) {
     badge.className = 'badge ' + (run.retried ? 'retry' : 'ok');
     badge.textContent = run.retried ? 'Fixed on the retry' : 'Valid on the first try';
-    const v = run.value;
-    $('summary').textContent = v.summary;
-    listInto($('points'), v.key_points);
-    $('tags').textContent = '';
-    v.tags.forEach((t) => { const s = document.createElement('span'); s.textContent = t; $('tags').appendChild(s); });
-    $('meta').textContent = 'Tone: ' + v.tone + ' · about ' + v.reading_minutes + ' min to read';
+    renderValue(run.value);
   } else {
     badge.className = 'badge bad';
     badge.textContent = 'Still invalid after one retry';
@@ -136,8 +177,9 @@ async function brief() {
         });
       }
     });
-    setStatus(run.ok ? 'Done.' : 'Done, but the reply never matched the schema.', !run.ok);
+    setStatus(run.ok ? 'Done.' : 'Done, but the reply never matched the schema. A person needs to look at it.', !run.ok);
     showResult(run, model);
+    if (!run.ok) showHandoff(run, model, doc);
   } catch (e) {
     setStatus(explain(e), true);
   } finally {
@@ -156,6 +198,9 @@ $('model').addEventListener('change', () => chrome.storage.local.set({ model: $(
 $('demoBreak').addEventListener('change', () => chrome.storage.local.set({ demoBreak: $('demoBreak').checked }));
 $('promptOnly').addEventListener('change', () => chrome.storage.local.set({ promptOnly: $('promptOnly').checked }));
 $('brief').addEventListener('click', brief);
+$('fix').addEventListener('input', checkFix);
+$('useFix').addEventListener('click', useFix);
+$('copyReport').addEventListener('click', copyReport);
 
 (async () => {
   const s = await settings();

@@ -23,3 +23,8 @@ button:disabled{opacity:.55;cursor:default}
 #problems{background:#fff7e8;border:1px solid #f0d9a8;border-radius:10px;padding:4px 12px 10px;margin-top:12px}
 #problems li{font:12px/1.5 ui-monospace,Menlo,monospace}
 #status.err{color:#8c1d1d;font-weight:600}
+#handoff{background:#fff0f0;border:1px solid #f0b8b8;border-radius:10px;padding:4px 12px 12px;margin-top:12px}
+#fix{width:100%;font:12px/1.5 ui-monospace,Menlo,monospace;border:1px solid #cfcfc8;border-radius:8px;padding:8px;background:#fff;color:#1b1b1f;resize:vertical}
+#fixErrors{margin:8px 0;padding-left:18px;font:12px/1.5 ui-monospace,Menlo,monospace}
+#fixErrors li.ok{color:#14582f;list-style:none;margin-left:-18px;font-weight:700}
+#handoff .row{margin-top:6px}

@@ -24,6 +24,7 @@ The **Demo** tick box makes the first reply invalid on purpose so you can watch 
 | Stream: server-sent events from `streamGenerateContent?alt=sse`, shown as they arrive; first-token time is measured | `lib/gemini.js` (`sseEvents`, `streamGenerate`) |
 | Validate every reply against the schema (strict JSON, no code fences, no extra properties) | `lib/schema.js` |
 | On failure, retry **once**: the model sees its bad reply and the list of errors | `lib/brief.js` (`runBrief`) |
+| If the retry fails too, **hand the case to a person**: the last reply opens in an editable box with the same checks running as they type, plus a "Copy report" button (replies and errors, not the page text) | `sidepanel.js` (`showHandoff`), `lib/brief.js` (`report`) |
 | Show the brief, how many calls it took, tokens and time | `sidepanel.js` |
 
 The validator is written by hand on purpose: the usual one (Ajv) builds code with `new Function`, which Chrome's Manifest V3 extension pages do not allow.
@@ -88,7 +89,7 @@ What the columns mean: **Success**: valid reply that also passes the content che
 ## Develop
 
 ```
-npm run check     # lint, 33 unit tests, 9 end-to-end tests in real Chromium (the Gemini API is faked)
+npm run check     # lint, unit tests, end-to-end tests in real Chromium (the Gemini API is faked)
 ```
 
 Plain JavaScript, no build step. MIT licensed.

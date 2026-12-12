@@ -173,3 +173,55 @@ test('prompt-only mode sends no response schema, so the model can really break i
   expect(api.calls[1].body.generationConfig.responseSchema).toBeUndefined();
   expect((await panel.sw.evaluate(() => chrome.storage.local.get('promptOnly'))).promptOnly).toBe(true);
 });
+
+test('after two bad replies the case is handed to a person: they correct the reply with live checks, then use it', async ({ panel, api }) => {
+  api.replies = ['not json at all', JSON.stringify({ summary: 'too short', key_points: ['one only here'], tags: ['Bad Tag'], tone: 'neutral', reading_minutes: 2 })];
+  await withKey(panel);
+  await panel.locator('#brief').click();
+  await expect(panel.locator('#badge')).toHaveText('Still invalid after one retry');
+  await expect(panel.locator('#handoff')).toBeVisible();
+  await expect(panel.locator('#status')).toContainText('A person needs to look at it');
+  expect(api.calls.length).toBe(2);
+  // The box holds the last reply, and the same checks run as they type.
+  await expect(panel.locator('#fix')).toHaveValue(/"summary": "too short"/);
+  await expect(panel.locator('#fixErrors')).toContainText('$.summary is too short');
+  await expect(panel.locator('#useFix')).toBeDisabled();
+  await panel.locator('#fix').fill(JSON.stringify({ ...GOOD, tone: 'angry' }));
+  await expect(panel.locator('#fixErrors')).toContainText('$.tone must be one of');
+  await expect(panel.locator('#useFix')).toBeDisabled();
+  await panel.locator('#fix').fill(JSON.stringify(GOOD));
+  await expect(panel.locator('#fixErrors')).toContainText('Valid. This matches the schema.');
+  await expect(panel.locator('#useFix')).toBeEnabled();
+  await panel.locator('#useFix').click();
+  await expect(panel.locator('#badge')).toHaveText('Fixed by a person');
+  await expect(panel.locator('#summary')).toHaveText(GOOD.summary);
+  await expect(panel.locator('#points li')).toHaveText(GOOD.key_points);
+  await expect(panel.locator('#handoff')).toBeHidden();
+  expect(api.calls.length).toBe(2); // a person fixing it does not call the model again
+});
+
+test('the report can be copied, and it holds the replies and errors but not the page text', async ({ panel, api }) => {
+  api.replies = ['not json at all', '{"summary":"too short"}'];
+  await withKey(panel);
+  // Catch what the button writes to the clipboard (a test cannot grant the clipboard to an extension page).
+  await panel.evaluate(() => { window.__copied = ''; navigator.clipboard.writeText = async (t) => { window.__copied = t; }; });
+  await panel.locator('#brief').click();
+  await expect(panel.locator('#handoff')).toBeVisible();
+  await panel.locator('#copyReport').click();
+  await expect(panel.locator('#reportMsg')).toContainText('Report copied');
+  const text = await panel.evaluate(() => window.__copied);
+  expect(text).toContain('failed validation after one retry');
+  expect(text).toContain('Model: gemini-test-flash-lite');
+  expect(text).toContain('Page: The Lighthouse Lens (https://article.example/post)');
+  expect(text).toContain('not valid JSON');
+  expect(text).toContain('$.summary is too short');
+  expect(text).not.toContain('A Fresnel lens bends light');
+});
+
+test('no hand-off box when the reply was fine, or fixed by the retry', async ({ panel, api }) => {
+  api.replies = [{ ...GOOD, tone: 'excited' }, GOOD];
+  await withKey(panel);
+  await panel.locator('#brief').click();
+  await expect(panel.locator('#badge')).toHaveText('Fixed on the retry');
+  await expect(panel.locator('#handoff')).toBeHidden();
+});

@@ -39,6 +39,15 @@
   <ul id="errors"></ul>
 </section>
 
+<section id="handoff" hidden>
+  <h2>Needs a person</h2>
+  <p class="muted">The reply still broke the schema after one retry. Correct it here (the checks run as you type), or copy a report.</p>
+  <textarea id="fix" rows="10" spellcheck="false" aria-label="The model's last reply, to correct by hand"></textarea>
+  <ul id="fixErrors"></ul>
+  <div class="row"><button id="useFix" type="button" disabled>Use this brief</button><button id="copyReport" type="button">Copy report</button></div>
+  <p id="reportMsg" class="muted" role="status"></p>
+</section>
+
 <p id="stats" class="muted"></p>
 
 <script src="lib/schema.js"></script>
