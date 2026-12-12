@@ -40,15 +40,18 @@ function summarize(results, prices) {
       medianTotal: median(rs.map((r) => r.totalMs)),
       avgIn: mean(rs.map((r) => r.usage.input)),
       avgOut: mean(rs.map((r) => r.usage.output + r.usage.thoughts)),
-      cost100: priced && rs.length ? (costs.reduce((a, b) => a + b, 0) / rs.length) * 100 : null
+      cost100: priced && rs.length ? (costs.reduce((a, b) => a + b, 0) / rs.length) * 100 : null,
+      // What was really paid for this row: nothing on the Gemini free tier, the token cost for a paid model, unknown without a price.
+      paid: prices[model] && prices[model].free ? 0 : (priced && rs.length ? costs.reduce((a, b) => a + b, 0) : null),
+      free: !!(prices[model] && prices[model].free)
     };
   });
 }
 
 function table(summary) {
-  const head = '| Model | Tasks | Success | Valid JSON, first try | Valid JSON, after retry | Retries (rescued) | Median first token | Median total | Tokens in / out (avg) | Cost per 100 tasks, paid-tier prices | Cost paid (free tier) |';
+  const head = '| Model | Tasks | Success | Valid JSON, first try | Valid JSON, after retry | Retries (rescued) | Median first token | Median total | Tokens in / out (avg) | Cost per 100 tasks, at list prices | Really paid for this row |';
   const sep = '|---|---|---|---|---|---|---|---|---|---|---|';
-  const rows = summary.map((s) => '| ' + s.label + ' | ' + s.tasks + (s.errors ? ' (+' + s.errors + ' failed to run)' : '') + ' | ' + pct(s.success, s.tasks) + ' | ' + pct(s.validFirst, s.tasks) + ' | ' + pct(s.validFinal, s.tasks) + ' | ' + s.retried + ' (' + s.rescued + ') | ' + ms(s.medianTtft) + ' | ' + ms(s.medianTotal) + ' | ' + (s.avgIn == null ? 'n/a' : Math.round(s.avgIn)) + ' / ' + (s.avgOut == null ? 'n/a' : Math.round(s.avgOut)) + ' | ' + usd(s.cost100) + ' | $0 |');
+  const rows = summary.map((s) => '| ' + s.label + ' | ' + s.tasks + (s.errors ? ' (+' + s.errors + ' failed to run)' : '') + ' | ' + pct(s.success, s.tasks) + ' | ' + pct(s.validFirst, s.tasks) + ' | ' + pct(s.validFinal, s.tasks) + ' | ' + s.retried + ' (' + s.rescued + ') | ' + ms(s.medianTtft) + ' | ' + ms(s.medianTotal) + ' | ' + (s.avgIn == null ? 'n/a' : Math.round(s.avgIn)) + ' / ' + (s.avgOut == null ? 'n/a' : Math.round(s.avgOut)) + ' | ' + usd(s.cost100) + ' | ' + (s.free ? '$0 (free tier)' : usd(s.paid)) + ' |');
   return [head, sep, ...rows].join('\n');
 }
 

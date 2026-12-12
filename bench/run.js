@@ -102,6 +102,20 @@ function arg(name, fallback) {
   return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
 }
 
+/** All raw result files in a folder, merged: the newest result for each model, mode and task wins. */
+function mergeRaw(dir) {
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^raw-.*\.json$/.test(f)).sort() : [];
+  const byKey = new Map();
+  let paceMs = 0, when = '';
+  for (const f of files) {
+    const j = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    paceMs = j.paceMs || paceMs; when = j.when || when;
+    for (const r of j.results) byKey.set(r.model + '|' + (r.mode || 'schema') + '|' + r.task, r);
+  }
+  const results = [...byKey.values()];
+  return { results, models: [...new Set(results.map((r) => r.model))], paceMs, when: when.slice(0, 10) };
+}
+
 function markdown({ results, prices, models, when, paceMs }) {
   const failed = results.filter((r) => r.error || !r.success);
   const lines = [
@@ -112,7 +126,7 @@ function markdown({ results, prices, models, when, paceMs }) {
     '- **Success**: the reply is valid JSON in the schema (after at most one retry) and passes the task\'s automatic content check (`bench/score.js`).',
     '- **Valid JSON, first try / after retry**: the schema check alone, before and after the single retry. "Retries (rescued)": how many replies needed the retry, and how many of those the retry fixed.',
     '- **Latency**: median time to the first streamed token of the first call, and median total time for the task (all calls).',
-    '- **Cost**: tokens times the paid-tier list prices in `bench/prices.json`. The Gemini runs used the free tier, so the money actually paid was $0. Thinking tokens count as output. A model with no price in `bench/prices.json` shows n/a.',
+    '- **Cost**: tokens times the list prices in `bench/prices.json` (thinking tokens count as output); a model with no price shows n/a. The Gemini runs used the free tier, so nothing was paid for them; the last column shows what was really paid, for the paid models.',
     '- Calls were paced at one every ' + paceMs + ' ms to stay under the free-tier rate limit; waiting for a rate limit is not counted in latency.', ''
   ];
   if (failed.length) {
@@ -126,6 +140,7 @@ function markdown({ results, prices, models, when, paceMs }) {
 
 async function main() {
   const root = path.join(__dirname, '..');
+  if (process.argv.includes('--report-only')) { const dir = path.join(__dirname, 'results'); const m = mergeRaw(dir); const prices = JSON.parse(fs.readFileSync(path.join(__dirname, 'prices.json'), 'utf8')); fs.writeFileSync(path.join(dir, 'RESULTS.md'), markdown({ ...m, prices })); console.log(R.table(R.summarize(m.results, prices))); return; }
   const models = arg('models', '') ? arg('models', '').split(',') : JSON.parse(fs.readFileSync(path.join(__dirname, 'models.json'), 'utf8')).models;
   const prices = JSON.parse(fs.readFileSync(path.join(__dirname, 'prices.json'), 'utf8'));
   const limit = Number(arg('limit', TASKS.length));
@@ -145,10 +160,10 @@ async function main() {
   const dir = path.join(__dirname, 'results');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'raw-' + stamp + '.json'), JSON.stringify({ when: new Date().toISOString(), models, modes, paceMs, results }, null, 1));
-  const md = markdown({ results, prices, models, when: new Date().toISOString().slice(0, 10), paceMs });
-  fs.writeFileSync(path.join(dir, 'RESULTS.md'), md);
-  console.log('\n' + R.table(R.summarize(results, prices)) + '\n\nWritten to bench/results/RESULTS.md');
+  const merged = mergeRaw(dir);
+  fs.writeFileSync(path.join(dir, 'RESULTS.md'), markdown({ ...merged, prices }));
+  console.log('\n' + R.table(R.summarize(merged.results, prices)) + '\n\nWritten to bench/results/RESULTS.md (all runs in bench/results/ merged)');
 }
 
-module.exports = { runAll, runTask, makeLimiter, callWithBackoff, markdown };
+module.exports = { runAll, runTask, makeLimiter, callWithBackoff, markdown, mergeRaw };
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });

@@ -1,0 +1,145 @@
+{
+ "when": "2026-12-12T09:41:48.559Z",
+ "models": [
+  "muse:muse-ember-1.0"
+ ],
+ "modes": [
+  "schema",
+  "prompt"
+ ],
+ "paceMs": 4500,
+ "results": [
+  {
+   "task": "lens",
+   "kind": "article",
+   "model": "muse:muse-ember-1.0",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 1934,
+   "totalMs": 2163,
+   "usage": {
+    "input": 476,
+    "output": 208,
+    "thoughts": 786
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\": [\"Built from concentric rings, each a small prism, instead of one thick block of glass.\", \"The rings bend light from a single lamp into a narrow horizontal beam.\", \"Its thin design weighs far less than an ordinary lens of the same power and can be made much larger.\", \"Lighthouses adopted it in the 1820s, and beams then reached sailors many miles away.\", \"Keepers polished the glass, wound the clockwork that turned the lens, and trimmed the lamp wick every few hours.\"], \"reading_minutes\": 1, \"summary\": \"A Fresnel lens uses concentric prism rings to bend lamp light into a narrow horizontal beam, allowing a thin, lightweight lens to be made large. Adopted by lighthouses in the 1820s, it extended beams many miles to sailors.\", \"tags\": [\"fresnel-lens\", \"lighthouses\", \"optics\", \"light-beam\"], \"tone\": \"neutral\"}",
+     "errors": [],
+     "usage": {
+      "input": 476,
+      "output": 208,
+      "thoughts": 786
+     },
+     "ttftMs": 1934,
+     "totalMs": 2163
+    }
+   ]
+  },
+  {
+   "task": "review-positive",
+   "kind": "review",
+   "model": "muse:muse-ember-1.0",
+   "mode": "schema",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 1633,
+   "totalMs": 1841,
+   "usage": {
+    "input": 455,
+    "output": 149,
+    "thoughts": 699
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"key_points\": [\"Sound is warm and clear with deep bass that does not drown voices.\", \"Noise cancelling handles a train commute easily.\", \"Battery lasts about forty hours, requiring charging about once a week.\", \"Light design with ear cushions comfortable for hours.\"], \"reading_minutes\": 1, \"summary\": \"A month-long daily use review praises the Aria 2 headphones for warm, clear sound, strong noise cancelling, and long battery life. The reviewer finds them light, comfortable, and excellent value, buying a second pair as a gift.\", \"tags\": [\"aria-2\", \"headphones\", \"review\", \"audio\"], \"tone\": \"positive\"}",
+     "errors": [],
+     "usage": {
+      "input": 455,
+      "output": 149,
+      "thoughts": 699
+     },
+     "ttftMs": 1633,
+     "totalMs": 1841
+    }
+   ]
+  },
+  {
+   "task": "lens",
+   "kind": "article",
+   "model": "muse:muse-ember-1.0",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 1738,
+   "totalMs": 1871,
+   "usage": {
+    "input": 276,
+    "output": 195,
+    "thoughts": 703
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"A Fresnel lens uses concentric prism rings instead of thick glass to bend a lamp's light into a narrow horizontal beam. Its thin, lightweight design allows large lenses that let lighthouses project beams many miles.\", \"key_points\": [\"Made of concentric rings, each a small prism, rather than one thick block of glass\", \"Bends light from a single lamp into a narrow horizontal beam\", \"Thin and lightweight for its power, and can be made much larger than an ordinary lens\", \"Adopted by lighthouses in the 1820s, extending beams many miles to sailors\", \"Keepers polished the glass, wound the clockwork that turned the lens, and trimmed the lamp wick every few hours\"], \"tags\": [\"fresnel-lens\", \"lighthouses\", \"optics\", \"prisms\"], \"tone\": \"neutral\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 276,
+      "output": 195,
+      "thoughts": 703
+     },
+     "ttftMs": 1738,
+     "totalMs": 1871
+    }
+   ]
+  },
+  {
+   "task": "review-positive",
+   "kind": "review",
+   "model": "muse:muse-ember-1.0",
+   "mode": "prompt",
+   "ok": true,
+   "validFirst": true,
+   "validFinal": true,
+   "retried": false,
+   "success": true,
+   "scoreReasons": [],
+   "ttftMs": 925,
+   "totalMs": 1059,
+   "usage": {
+    "input": 255,
+    "output": 161,
+    "thoughts": 624
+   },
+   "rateLimitWaits": 0,
+   "attempts": [
+    {
+     "text": "{\"summary\": \"After a month of daily use, the reviewer loves the Aria 2 headphones for their warm, clear sound, effective noise cancelling, long battery life, and comfort. They consider them excellent value at the price and have bought a second pair as a gift.\", \"key_points\": [\"Warm, clear sound with deep bass that does not drown voices\", \"Noise cancelling handles train commute easily\", \"Battery lasts about forty hours, requiring charging once a week\", \"Light design with ear cushions comfortable for hours\", \"Excellent value at the price\"], \"tags\": [\"headphones\", \"aria-2\", \"review\", \"noise-cancelling\", \"audio\"], \"tone\": \"positive\", \"reading_minutes\": 1}",
+     "errors": [],
+     "usage": {
+      "input": 255,
+      "output": 161,
+      "thoughts": 624
+     },
+     "ttftMs": 925,
+     "totalMs": 1059
+    }
+   ]
+  }
+ ]
+}

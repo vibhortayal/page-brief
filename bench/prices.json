@@ -1,5 +1,17 @@
 {
-  "_note": "US dollars per 1 million tokens, paid tier, from https://ai.google.dev/gemini-api/docs/pricing (read 2026-12-12; Google's own pages disagreed with each other, so check before quoting). The free tier costs nothing: these numbers only say what the same run would cost on the paid tier.",
-  "gemini-3.1-flash-lite": { "input": 0.25, "output": 1.50 },
-  "gemini-3.5-flash-lite": { "input": 0.30, "output": 2.50 }
+  "_note": "US dollars per 1 million tokens, paid tier, from https://ai.google.dev/gemini-api/docs/pricing (read 2026-12-12; Google's own pages disagreed with each other, so check before quoting). The free tier costs nothing: these numbers only say what the same run would cost on the paid tier. Muse Ember prices come from third-party price sites, not from Meta's own rate card (dev.meta.ai/docs/pricing-rate-limits): check them before quoting. Muse is paid per token (the table also shows what the run really costs).",
+  "gemini-3.1-flash-lite": {
+    "input": 0.25,
+    "output": 1.5,
+    "free": true
+  },
+  "gemini-3.5-flash-lite": {
+    "input": 0.3,
+    "output": 2.5,
+    "free": true
+  },
+  "muse:muse-ember-1.0": {
+    "input": 0.1,
+    "output": 0.5
+  }
 }

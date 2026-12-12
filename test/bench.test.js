@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { runAll, makeLimiter, callWithBackoff, markdown } = require('../bench/run.js');
+const { runAll, makeLimiter, callWithBackoff, markdown, mergeRaw } = require('../bench/run.js');
 const { TASKS } = require('../bench/tasks.js');
 const { score } = require('../bench/score.js');
 const R = require('../bench/report.js');
@@ -183,4 +183,23 @@ test('keys: Muse and Gemini are read separately, from the environment or .env, a
     assert.equal(K.readKey(root, home), 'g-key');
     fs.rmSync(tmp, { recursive: true, force: true });
   } finally { if (saved.g !== undefined) process.env.GEMINI_API_KEY = saved.g; if (saved.m !== undefined) process.env.MUSE_API_KEY = saved.m; }
+});
+
+test('the report merges several runs, the newest result wins, and "really paid" is $0 only for free-tier models', () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pb-raw-'));
+  const rec = (model, task, over) => ({ task, model, mode: 'schema', ok: true, validFirst: true, validFinal: true, retried: false, success: true, ttftMs: 100, totalMs: 200, usage: { input: 1000, output: 500, thoughts: 0 }, ...over });
+  fs.writeFileSync(path.join(dir, 'raw-2026-01-01.json'), JSON.stringify({ when: '2026-01-01T00:00:00Z', paceMs: 10, results: [rec('g', 'a'), rec('m', 'a', { success: false })] }));
+  fs.writeFileSync(path.join(dir, 'raw-2026-01-02.json'), JSON.stringify({ when: '2026-01-02T00:00:00Z', paceMs: 20, results: [rec('m', 'a'), rec('m', 'b')] }));
+  const m = mergeRaw(dir);
+  assert.equal(m.results.length, 3);
+  assert.equal(m.results.find((r) => r.model === 'm' && r.task === 'a').success, true);
+  assert.deepEqual([m.paceMs, m.when], [20, '2026-01-02']);
+  const sum = R.summarize(m.results, { g: { input: 1, output: 1, free: true }, m: { input: 1, output: 2 } });
+  const g = sum.find((s) => s.model === 'g'), mm = sum.find((s) => s.model === 'm');
+  assert.deepEqual([g.free, g.paid], [true, 0]);
+  assert.ok(Math.abs(mm.paid - 2 * (1000 + 1000) / 1e6) < 1e-12);
+  assert.match(R.table(sum), /\$0 \(free tier\)/);
+  assert.match(R.table(sum), /\| \$0\.0040 \|/);
+  fs.rmSync(dir, { recursive: true, force: true });
 });

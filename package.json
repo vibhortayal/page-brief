@@ -10,7 +10,8 @@
     "test:e2e": "playwright test",
     "check": "npm run lint && npm test && npm run test:e2e",
     "models": "node bench/list-models.js",
-    "bench": "node bench/run.js"
+    "bench": "node bench/run.js",
+    "report": "node bench/run.js --report-only"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
