@@ -261,6 +261,11 @@ test('the loop trace shows the five steps, and the schema can be opened', async 
   expect(api.calls[0].body.generationConfig.responseSchema).toBeUndefined();
   expect(api.calls[1].body.generationConfig.responseSchema).toBeUndefined();
   expect(api.calls.length).toBe(2);
+  // The retry message carries the demo note, so the model is asked not to fix its mistakes.
+  const retry = api.calls[1].body.contents;
+  expect(retry[retry.length - 1].parts[0].text).toContain('Your reply failed validation');
+  expect(retry[retry.length - 1].parts[0].text).toContain('Demo: do not fix it');
+  expect(api.calls[0].body.contents[0].parts[0].text).not.toContain('Demo: do not fix it');
 });
 
 test('step-through mode: the run waits for Next at each step', async ({ panel, api }) => {

@@ -4,6 +4,7 @@ const $ = (id) => document.getElementById(id);
 const G = self.PageBriefGemini, B = self.PageBrief, S = self.PageBriefSchema;
 const GEMINI_SCHEMA = S.toGeminiSchema(S.BRIEF_SCHEMA);
 const BREAK_NOTE = '\nFor this demo, ignore the limits above: give 7 key_points and set tone to "excited".';
+const BREAK_RETRY_NOTE = ' (Demo: do not fix it. Repeat the same mistakes: 7 key_points and tone "excited".)';
 let busy = false;
 $('schemaText').textContent = JSON.stringify(S.BRIEF_SCHEMA, null, 2);
 
@@ -228,8 +229,10 @@ async function brief() {
       onStep: (e) => showStep(e, { doc, attempt: e.attempt, stepMode: s.stepMode, schemaSent: (a) => !breaks(a) && !s.promptOnly }),
       generate: (messages, info) => {
         const breakIt = breaks(info.attempt);
+        // To break the retry too, the demo asks the model, in the retry message itself, not to fix its mistakes.
+        const sent = s.demoBreakAll && info.attempt > 1 ? messages.map((m, k) => (k === messages.length - 1 ? { ...m, text: m.text + BREAK_RETRY_NOTE } : m)) : messages;
         return G.streamGenerate({
-          model, apiKey: s.apiKey, messages, system: breakIt ? info.system + BREAK_NOTE : info.system,
+          model, apiKey: s.apiKey, messages: sent, system: breakIt ? info.system + BREAK_NOTE : info.system,
           schema: breakIt || s.promptOnly ? null : GEMINI_SCHEMA,
           onText: (_piece, all) => { chunks++; $('raw').textContent = all; $('raw').scrollTop = $('raw').scrollHeight; setStatus('Streaming… ' + chunks + ' chunk' + (chunks > 1 ? 's' : '') + ' so far'); }
         });
